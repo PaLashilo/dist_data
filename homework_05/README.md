@@ -92,9 +92,9 @@ python3 -m src.experiments
 - `results/elbow.csv`, `results/init_comparison.csv`, `results/raw_measurements.csv`
 - `results/comparison_table.csv`, `results/cluster_contingency.csv`
 - `results/silhouette_sample.csv` — фиксированные 3000 строк для силуэта
-- `results/figures/elbow.png`, `init_comparison.png`, `silhouette.png`
-- `results/resources.json`, `results/summary.json`
-- `results/report.md`
+- [results/figures/elbow.png](results/figures/elbow.png), [init_comparison.png](results/figures/init_comparison.png), [silhouette.png](results/figures/silhouette.png)
+- `results/resources.json`, `results/summary.json`, `results/mllib_seed42_check.json`
+- [report.md](report.md) — отчёт рядом с этим README
 
 Назначения можно получить заново той же командой полного запуска: она перезаписывает `predictions.parquet`.
 
