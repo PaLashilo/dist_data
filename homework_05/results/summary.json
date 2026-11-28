@@ -1,0 +1,67 @@
+{
+  "chosen_k": 5,
+  "auto_choice": {
+    "chosen_k": 5,
+    "neighbor_k": 6,
+    "reason": "k, после которого следующее падение WCSS меньше 10%, а само падение к этому k не меньше порога; если таких точек несколько, берётся самая резкая",
+    "chosen_silhouette": 0.7131041154021083,
+    "neighbor_silhouette": 0.7202864077164502
+  },
+  "prep_seconds": 8.53382697500001,
+  "matrix_cache_seconds": 1.9969653059999928,
+  "wall_seconds": 139.43341188099998,
+  "official_final_wcss": 434410.5666411049,
+  "official_iterations": 5,
+  "official_stop": "tolerance",
+  "official_counts": [
+    97857,
+    147835,
+    269532,
+    305321,
+    179455
+  ],
+  "resources": {
+    "master": "local[*]",
+    "cpu_count": 4,
+    "mem_total_mb": 16003.25,
+    "driver_memory": "4g",
+    "executor_memory": "4g",
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "pyspark": "3.5.6",
+    "java": "openjdk version \"21.0.13.0.3\" 2026-10-24",
+    "note": "local[*] делит эти ядра между драйвером и локальными исполнителями. Обе реализации получают один DataFrame, одно k, один seed, одни maxIter, tol, число разделов и один и тот же процесс JVM."
+  },
+  "comparison": [
+    {
+      "implementation": "pyspark_without_mllib",
+      "n": 1000000,
+      "d": 8,
+      "k": 5,
+      "partitions": 8,
+      "iterations_mean": 5.0,
+      "wcss_mean": 434410.5666411049,
+      "silhouette_mean": 0.7131041154021083,
+      "train_seconds_mean": 2.501555633666688,
+      "assign_seconds_mean": 0.6715600916666821,
+      "peak_memory_mb_mean": 2968.1380208333335,
+      "prep_seconds": 8.53382697500001,
+      "repeats": 3
+    },
+    {
+      "implementation": "spark_mllib",
+      "n": 1000000,
+      "d": 8,
+      "k": 5,
+      "partitions": 8,
+      "iterations_mean": 20.0,
+      "wcss_mean": 661518.7046141723,
+      "silhouette_mean": 0.5717908582558998,
+      "train_seconds_mean": 2.62501867599993,
+      "assign_seconds_mean": 0.05741824666673286,
+      "peak_memory_mb_mean": 2963.734375,
+      "prep_seconds": 8.53382697500001,
+      "repeats": 3
+    }
+  ]
+}

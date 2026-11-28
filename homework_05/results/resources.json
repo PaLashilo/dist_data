@@ -1,0 +1,12 @@
+{
+  "master": "local[*]",
+  "cpu_count": 4,
+  "mem_total_mb": 16003.25,
+  "driver_memory": "4g",
+  "executor_memory": "4g",
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "pyspark": "3.5.6",
+  "java": "openjdk version \"21.0.13.0.3\" 2026-10-24",
+  "note": "local[*] делит эти ядра между драйвером и локальными исполнителями. Обе реализации получают один DataFrame, одно k, один seed, одни maxIter, tol, число разделов и один и тот же процесс JVM."
+}

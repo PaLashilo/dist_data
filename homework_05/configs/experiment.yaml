@@ -1,0 +1,38 @@
+# Параметры полного прогона. k = null значит выбрать k правилом локтя
+# из elbow_ks после расчёта WCSS и силуэта. Порог лежит здесь, а не в коде.
+
+seed: 42
+# null — выбрать автоматически. Число — заморозить выбор и не применять правило.
+k: null
+max_iter: 20
+tol: 0.0001
+# Насколько WCSS текущей итерации может превысить предыдущую из-за округления.
+wcss_increase_tol: 0.0001
+init: k-means++
+empty_cluster_policy: keep
+num_partitions: 8
+master: "local[*]"
+driver_memory: "4g"
+executor_memory: "4g"
+
+elbow_ks: [2, 3, 4, 5, 6, 7, 8]
+elbow_drop_threshold: 0.10
+elbow_init: k-means++
+elbow_seed: 42
+
+# Пять начальных значений для случайного старта и для k-means++.
+init_seeds: [11, 22, 33, 44, 55]
+init_methods: ["random", "k-means++"]
+
+# MLlib не принимает наши центры, поэтому качество сравнивается на пяти seed.
+quality_seeds: [11, 22, 33, 44, 55]
+
+timing_seed: 42
+warmup_repeats: 1
+measured_repeats: 3
+
+silhouette_sample_size: 3000
+silhouette_seed: 12345
+nn_sample_size: 2000
+nn_kth: 5
+nn_seed: 7
