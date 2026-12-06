@@ -1,0 +1,18 @@
+{
+  "primary_metric": "pr_auc",
+  "selection_mode": "max",
+  "tie_break": ["log_loss_asc", "num_trees_asc", "max_depth_asc", "max_bins_asc"],
+  "seed": 42,
+  "impurity": "gini",
+  "subsampling_rate": 0.8,
+  "num_trees": [10, 20],
+  "max_depth": [5, 8],
+  "max_bins": [16, 32],
+  "feature_subset_strategy": ["sqrt", "all"],
+  "min_instances_per_node": 1,
+  "min_info_gain": 0.0,
+  "cache_node_ids": false,
+  "max_memory_in_mb": 256,
+  "checkpoint_interval": -1,
+  "budget_note": "Полная декартова сетка 2×2×2×2 = 16 конфигураций зафиксирована до запуска. subsamplingRate = 0.8 не перебирается. maxBins входит двумя значениями, чтобы измерить влияние ширины корзины. Тестовая часть этим скриптом не читается. Отбор только по проверочному PR-AUC."
+}

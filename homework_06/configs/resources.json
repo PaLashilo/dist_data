@@ -1,0 +1,12 @@
+{
+  "master": "local[4]",
+  "driver_memory": "8g",
+  "driver_max_result_size": "2g",
+  "shuffle_partitions": 32,
+  "data_partitions": 32,
+  "app_name": "hw6-distributed-models",
+  "ui_enabled": true,
+  "event_log_enabled": true,
+  "task_max_failures": 2,
+  "notes": "Локальный режим: один процесс JVM и 4 потока. Число разделов фиксируется до обучения. Память драйвера задаётся до старта JVM."
+}
