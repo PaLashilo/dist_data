@@ -1,0 +1,32 @@
+{
+  "learning_rates": [0.1, 0.5, 2.0],
+  "l2_values": [0.0, 0.01],
+  "max_iter": 20,
+  "patience": 4,
+  "min_delta": 1e-5,
+  "init_seed": 42,
+  "init_scale": 0.0,
+  "histogram_bins": 1024,
+  "batch_mode": "full",
+  "mini_batch_note": "Один шаг — полный проход по обучающей части. Размер мини-пакета равен числу её строк. Градиенты разделов суммируются синхронно до обновления.",
+  "selection_metric": "pr_auc",
+  "selection_mode": "max",
+  "tie_break": ["log_loss_asc", "learning_rate_asc", "l2_asc"],
+  "spark_lr_control": {
+    "reg_params": [0.0, 0.01],
+    "elastic_net_param": 0.0,
+    "max_iter": 100,
+    "tol": 1e-6,
+    "standardization": false,
+    "fit_intercept": true,
+    "family": "binomial",
+    "aggregation_depth": 2
+  },
+  "coefficient_control": {
+    "match_selected_l2": true,
+    "max_iter": 100,
+    "tol": 1e-6,
+    "standardization": false,
+    "elastic_net_param": 0.0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "reason": "non_finite_aggregated_gradient",
+  "iteration": 1,
+  "learning_rate": 1.0,
+  "l2": 0.0,
+  "train_loss_sum": 0.0,
+  "message": "Сумма градиента или потерь не конечна на итерации 1"
+}
