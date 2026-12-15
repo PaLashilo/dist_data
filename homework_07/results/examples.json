@@ -1,0 +1,195 @@
+{
+  "known_user": {
+    "userId": 23520,
+    "n_train": 47,
+    "train_movie_ids_sample": [
+      592,
+      590,
+      150,
+      296,
+      380,
+      165,
+      349,
+      588
+    ],
+    "als_top10": [
+      113315,
+      26347,
+      72356,
+      77736,
+      2324,
+      121372,
+      527,
+      92500,
+      8580,
+      117909
+    ],
+    "intersection_with_sampled_train_movies": [],
+    "note": "Полное пересечение со всей историей проверяется числом ниже, не только этой выборкой из восьми фильмов."
+  },
+  "als_rows_that_repeat_train_history": 0,
+  "n_short_als_lists": 0,
+  "n_empty_als_lists": 0,
+  "short_user_example": null,
+  "unknown_user": {
+    "userId": -1,
+    "n_recommendations": 10,
+    "seconds": 3.1275877940006467,
+    "list": [
+      {
+        "rank": 1,
+        "movieId": 296,
+        "score": 4.176583493282149,
+        "source": "popularity",
+        "title": "Pulp Fiction (1994)"
+      },
+      {
+        "rank": 2,
+        "movieId": 356,
+        "score": 4.033396771950372,
+        "source": "popularity",
+        "title": "Forrest Gump (1994)"
+      },
+      {
+        "rank": 3,
+        "movieId": 318,
+        "score": 4.452670311973335,
+        "source": "popularity",
+        "title": "Shawshank Redemption, The (1994)"
+      },
+      {
+        "rank": 4,
+        "movieId": 593,
+        "score": 4.185520788199612,
+        "source": "popularity",
+        "title": "Silence of the Lambs, The (1991)"
+      },
+      {
+        "rank": 5,
+        "movieId": 480,
+        "score": 3.6596368315699173,
+        "source": "popularity",
+        "title": "Jurassic Park (1993)"
+      },
+      {
+        "rank": 6,
+        "movieId": 260,
+        "score": 4.2073404818639135,
+        "source": "popularity",
+        "title": "Star Wars: Episode IV - A New Hope (1977)"
+      },
+      {
+        "rank": 7,
+        "movieId": 110,
+        "score": 4.059768793793241,
+        "source": "popularity",
+        "title": "Braveheart (1995)"
+      },
+      {
+        "rank": 8,
+        "movieId": 2571,
+        "score": 4.202996405259673,
+        "source": "popularity",
+        "title": "Matrix, The (1999)"
+      },
+      {
+        "rank": 9,
+        "movieId": 589,
+        "score": 3.9363580422228535,
+        "source": "popularity",
+        "title": "Terminator 2: Judgment Day (1991)"
+      },
+      {
+        "rank": 10,
+        "movieId": 457,
+        "score": 3.9946126827415984,
+        "source": "popularity",
+        "title": "Fugitive, The (1993)"
+      }
+    ]
+  },
+  "popularity_head": [
+    {
+      "pop_rank": 1,
+      "movieId": 296,
+      "rating_count": 57310,
+      "avg_rating": 4.176583493282149,
+      "title": "Pulp Fiction (1994)"
+    },
+    {
+      "pop_rank": 2,
+      "movieId": 356,
+      "rating_count": 54646,
+      "avg_rating": 4.033396771950372,
+      "title": "Forrest Gump (1994)"
+    },
+    {
+      "pop_rank": 3,
+      "movieId": 318,
+      "rating_count": 53402,
+      "avg_rating": 4.452670311973335,
+      "title": "Shawshank Redemption, The (1994)"
+    },
+    {
+      "pop_rank": 4,
+      "movieId": 593,
+      "rating_count": 53083,
+      "avg_rating": 4.185520788199612,
+      "title": "Silence of the Lambs, The (1991)"
+    },
+    {
+      "pop_rank": 5,
+      "movieId": 480,
+      "rating_count": 48958,
+      "avg_rating": 3.6596368315699173,
+      "title": "Jurassic Park (1993)"
+    },
+    {
+      "pop_rank": 6,
+      "movieId": 260,
+      "rating_count": 45324,
+      "avg_rating": 4.2073404818639135,
+      "title": "Star Wars: Episode IV - A New Hope (1977)"
+    },
+    {
+      "pop_rank": 7,
+      "movieId": 110,
+      "rating_count": 45241,
+      "avg_rating": 4.059768793793241,
+      "title": "Braveheart (1995)"
+    },
+    {
+      "pop_rank": 8,
+      "movieId": 2571,
+      "rating_count": 42284,
+      "avg_rating": 4.202996405259673,
+      "title": "Matrix, The (1999)"
+    },
+    {
+      "pop_rank": 9,
+      "movieId": 589,
+      "rating_count": 42252,
+      "avg_rating": 3.9363580422228535,
+      "title": "Terminator 2: Judgment Day (1991)"
+    },
+    {
+      "pop_rank": 10,
+      "movieId": 457,
+      "rating_count": 42136,
+      "avg_rating": 3.9946126827415984,
+      "title": "Fugitive, The (1993)"
+    }
+  ],
+  "titles_for_known_user": {
+    "113315": "Zero Motivation (Efes beyahasei enosh) (2014)",
+    "26347": "Irony of Fate, or Enjoy Your Bath! (Ironiya sudby, ili S legkim parom!) (1975)",
+    "72356": "Partly Cloudy (2009)",
+    "77736": "Crazy Stone (Fengkuang de shitou) (2006)",
+    "2324": "Life Is Beautiful (La Vita è bella) (1997)",
+    "121372": "Bill Burr: Let It Go (2010)",
+    "527": "Schindler's List (1993)",
+    "92500": "Dylan Moran: Yeah, Yeah (2011)",
+    "8580": "Into the Woods (1991)",
+    "117909": "The Kiss (1900)"
+  }
+}

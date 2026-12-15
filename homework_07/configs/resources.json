@@ -1,0 +1,12 @@
+{
+  "master": "local[4]",
+  "driver_memory": "8g",
+  "driver_max_result_size": "2g",
+  "shuffle_partitions": 16,
+  "data_partitions": 16,
+  "app_name": "hw7-als",
+  "ui_enabled": false,
+  "event_log_enabled": false,
+  "task_max_failures": 2,
+  "notes": "Локальный режим: одна JVM и 4 потока. Память драйвера задаётся до старта контекста. UI выключен, чтобы не делить память с ALS."
+}

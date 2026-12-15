@@ -1,0 +1,26 @@
+{
+  "purpose": "Оценка стоимости полной сетки до таблицы результатов. В raw_measurements.csv проба не входит.",
+  "params": {
+    "rank": 32,
+    "regParam": 0.1,
+    "maxIter": 1
+  },
+  "seed": 42,
+  "implicitPrefs": false,
+  "fit_seconds": 13.440133389000039,
+  "factors": {
+    "n_user_factors": 138493,
+    "n_item_factors": 20668,
+    "rank": 32,
+    "factor_value_count": 5093152,
+    "factor_bytes": 40745216,
+    "definition": "factor_bytes = (n_user_factors + n_item_factors) * rank * 8"
+  },
+  "extrapolation": {
+    "assumes": "время fit пропорционально maxIter * (rank/32)^2 относительно пробы rank 32, maxIter 1",
+    "probe_fit_seconds": 13.440133389000039,
+    "optimistic_grid_fit_hours": 1.7173503774833383,
+    "pessimistic_grid_fit_hours": 3.9573726089833445,
+    "pessimistic_note": "Пессимистичная оценка считает, что оба запуска maxIter 20 достанутся rank 128."
+  }
+}

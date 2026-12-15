@@ -1,0 +1,200 @@
+{
+  "user_sample_percent": 100,
+  "user_sample_rule": "100 оставляет весь MovieLens 20M. Если процент меньше 100, пользователь остаётся, когда pmod(xxhash64(cast(userId as string)), 100) < user_sample_percent. Отбор фиксирован и выполняется до временного разбиения, целиком по пользователю, а не по отдельным рейтингам.",
+  "split_formula": "n_train = max(1, (n * 70) // 100), n_valid = (n * 15) // 100, n_test = n - n_train - n_valid. Целочисленное деление совпадает с floor и не зависит от двоичной записи 0.70.",
+  "order": [
+    "timestamp asc",
+    "movieId asc",
+    "row_id asc"
+  ],
+  "n_rows_raw": 20000263,
+  "n_users_raw": 138493,
+  "n_rows_after_sample": 20000263,
+  "n_movies_file": 27278,
+  "duplicate_user_movie_pairs": 0,
+  "history_length_before_split": {
+    "min": 20,
+    "p50": 68,
+    "p90": 319,
+    "max": 9254,
+    "avg": 144.4135299257002
+  },
+  "train_history_length": {
+    "min": 14,
+    "p50": 46,
+    "p90": 226,
+    "max": 6477,
+    "avg": 100.65382365895749
+  },
+  "splits": {
+    "train": {
+      "rows": 13939850,
+      "users": 138493,
+      "movies": 20668
+    },
+    "valid": {
+      "rows": 2937434,
+      "users": 138493,
+      "movies": 20401
+    },
+    "test": {
+      "rows": 3122979,
+      "users": 138493,
+      "movies": 24447
+    }
+  },
+  "checks": {
+    "n_rows": 20000263,
+    "n_train": 13939850,
+    "n_valid": 2937434,
+    "n_test": 3122979,
+    "rows_conserved": true,
+    "distinct_row_ids": 20000263,
+    "row_ids_unique": true,
+    "overlap_train_valid_rows": 0,
+    "overlap_train_test_rows": 0,
+    "overlap_valid_test_rows": 0,
+    "users_checked_train_valid": 138493,
+    "users_with_train_after_valid": 0,
+    "users_checked_valid_test": 138493,
+    "users_with_valid_after_test": 0,
+    "users_checked_train_test": 138493,
+    "users_with_train_after_test": 0,
+    "users_with_equal_train_valid_timestamp": 35787,
+    "users_with_size_mismatch": 0,
+    "users_without_valid": 0,
+    "users_without_test": 0,
+    "n_users": 138493,
+    "passed": true
+  },
+  "cold_start": {
+    "valid_users": {
+      "n": 138493,
+      "n_cold": 0,
+      "fraction": 0.0
+    },
+    "test_users": {
+      "n": 138493,
+      "n_cold": 0,
+      "fraction": 0.0
+    },
+    "valid_movies": {
+      "n": 20401,
+      "n_cold": 2215,
+      "fraction": 0.10857310916131563
+    },
+    "test_movies": {
+      "n": 24447,
+      "n_cold": 5197,
+      "fraction": 0.21258232093917453
+    },
+    "definition": "Холодный id — это id части, которого нет среди id обучающей части."
+  },
+  "global_time_overlap": {
+    "global_train_max_timestamp": 1427777118,
+    "global_valid_min_timestamp": 823185259,
+    "global_test_min_timestamp": 823264619,
+    "n_valid": 2937434,
+    "n_valid_timestamp_le_global_train_max": 2937428,
+    "fraction_valid_not_after_all_train": 0.9999979574009152,
+    "n_test": 3122979,
+    "n_test_timestamp_le_global_train_max": 3122940,
+    "fraction_test_not_after_all_train": 0.9999875119237113,
+    "note": "Большая доля означает, что чужое будущее одного пользователя попадает в обучение другого. Внутри одного пользователя порядок train <= valid <= test сохранён."
+  },
+  "example_user": {
+    "available": true,
+    "userId": 1,
+    "n": 175,
+    "expected_sizes": [
+      122,
+      26,
+      27
+    ],
+    "parts": {
+      "train": {
+        "n": 122,
+        "first_movie_id": 924,
+        "last_movie_id": 3479,
+        "min_timestamp": 1094785598,
+        "max_timestamp": 1112485734,
+        "head": [
+          {
+            "movieId": 924,
+            "rating": 3.5,
+            "timestamp": 1094785598,
+            "rn": 1
+          },
+          {
+            "movieId": 919,
+            "rating": 3.5,
+            "timestamp": 1094785621,
+            "rn": 2
+          }
+        ]
+      },
+      "valid": {
+        "n": 26,
+        "first_movie_id": 1967,
+        "last_movie_id": 4446,
+        "min_timestamp": 1112485739,
+        "max_timestamp": 1112485970,
+        "head": [
+          {
+            "movieId": 1967,
+            "rating": 4.0,
+            "timestamp": 1112485739,
+            "rn": 123
+          },
+          {
+            "movieId": 31696,
+            "rating": 4.0,
+            "timestamp": 1112485748,
+            "rn": 124
+          }
+        ]
+      },
+      "test": {
+        "n": 27,
+        "first_movie_id": 367,
+        "last_movie_id": 1750,
+        "min_timestamp": 1112485980,
+        "max_timestamp": 1112486201,
+        "head": [
+          {
+            "movieId": 367,
+            "rating": 3.5,
+            "timestamp": 1112485980,
+            "rn": 149
+          },
+          {
+            "movieId": 6754,
+            "rating": 4.0,
+            "timestamp": 1112485984,
+            "rn": 150
+          }
+        ]
+      }
+    }
+  },
+  "resources": {
+    "spark_version": "3.5.7",
+    "python": "3.12.3",
+    "master": "local[4]",
+    "app_id": "local-1797352331230",
+    "cpu_count": 4,
+    "configured_master": "local[4]",
+    "configured_driver_memory": "8g",
+    "configured_data_partitions": 16,
+    "shuffle_partitions": 16,
+    "local_mode_single_jvm": true,
+    "jvm_max_memory_mb": 8192.0,
+    "executor_memory": [
+      {
+        "error": "'JavaObject' object is not iterable"
+      }
+    ],
+    "captured_at_unix": 1797352400.870548
+  },
+  "zip_sha256": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3"
+}

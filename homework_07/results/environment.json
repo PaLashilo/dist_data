@@ -1,0 +1,19 @@
+{
+  "spark_version": "3.5.7",
+  "python": "3.12.3",
+  "master": "local[4]",
+  "app_id": "local-1797352719745",
+  "cpu_count": 4,
+  "configured_master": "local[4]",
+  "configured_driver_memory": "8g",
+  "configured_data_partitions": 16,
+  "shuffle_partitions": 16,
+  "local_mode_single_jvm": true,
+  "jvm_max_memory_mb": 8192.0,
+  "executor_memory": [
+    {
+      "error": "'JavaObject' object is not iterable"
+    }
+  ],
+  "captured_at_unix": 1797356391.564203
+}

@@ -1,0 +1,45 @@
+{
+  "catalog_definition": "Число различных movieId в обучающей части. Один и тот же знаменатель у ALS, популярности и ALS с резервной стратегией.",
+  "n_catalog": 20668,
+  "user_coverage_definition": "n_users_with_list / n_eval_users. Пустой список в числитель не входит.",
+  "list_coverage_definition": "n_users_with_full_list / n_eval_users. Полный список имеет ровно k позиций.",
+  "catalog_coverage_definition": "n_movies_recommended / n_catalog. Фильм считается, если попал хотя бы в один список первых k.",
+  "methods": {
+    "als": {
+      "n_eval_users": 138493,
+      "n_users_with_list": 138493,
+      "n_users_with_full_list": 138493,
+      "n_empty_lists": 0,
+      "n_short_lists": 0,
+      "n_movies_recommended": 8222,
+      "n_catalog": 20668,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "catalog_coverage": 0.3978130443197213
+    },
+    "popularity": {
+      "n_eval_users": 138493,
+      "n_users_with_list": 138493,
+      "n_users_with_full_list": 138493,
+      "n_empty_lists": 0,
+      "n_short_lists": 0,
+      "n_movies_recommended": 313,
+      "n_catalog": 20668,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "catalog_coverage": 0.015144184246177667
+    },
+    "als_with_fallback": {
+      "n_eval_users": 138493,
+      "n_users_with_list": 138493,
+      "n_users_with_full_list": 138493,
+      "n_empty_lists": 0,
+      "n_short_lists": 0,
+      "n_movies_recommended": 8222,
+      "n_catalog": 20668,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "catalog_coverage": 0.3978130443197213
+    }
+  }
+}
