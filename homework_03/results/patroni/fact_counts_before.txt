@@ -1,0 +1,3 @@
+pg1 role=leader port=5433 fact_rows=38474
+pg2 role=replica port=5434 fact_rows=38474
+pg3 role=replica port=5435 fact_rows=38474

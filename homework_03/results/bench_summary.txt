@@ -1,0 +1,6 @@
+fact_trip narrow: server_ms=[26.167, 26.312, 26.2, 26.036, 26.136] median=26.167 result_rows=4 partitions=[] removed=None
+fact_trip wide: server_ms=[127.477, 127.788, 128.652, 127.616, 127.36] median=127.616 result_rows=48 partitions=[] removed=None
+fact_trip_idx narrow: server_ms=[3.863, 3.734, 3.661, 3.614, 3.651] median=3.661 result_rows=4 partitions=[] removed=None
+fact_trip_idx wide: server_ms=[126.955, 128.824, 130.518, 126.901, 126.703] median=126.955 result_rows=48 partitions=[] removed=None
+fact_trip_part narrow: server_ms=[3.133, 3.025, 2.986, 2.993, 2.974] median=2.993 result_rows=4 partitions=['fact_trip_part_2025_01'] removed=None
+fact_trip_part wide: server_ms=[128.464, 128.147, 128.434, 129.231, 128.327] median=128.434 result_rows=48 partitions=['fact_trip_part_2025_01', 'fact_trip_part_2025_02', 'fact_trip_part_2025_03'] removed=None

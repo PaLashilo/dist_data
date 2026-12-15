@@ -1,0 +1,3 @@
+leader_lsn=0/4972D20
+pg_stat_replication=[('pg2', 'streaming', 'async', '0/4972D20', '0/4972D20'), ('pg3', 'streaming', 'async', '0/4972D20', '0/4972D20')]
+replica pg2 in_recovery=True replay_lsn=0/4972D20

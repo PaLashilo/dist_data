@@ -1,0 +1,54 @@
+scope: hw3
+namespace: /service/
+name: __NAME__
+
+log:
+  level: INFO
+
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: __NAME__:8008
+
+etcd3:
+  host: etcd:2379
+
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+      parameters:
+        wal_level: replica
+        hot_standby: "on"
+        hot_standby_feedback: "on"
+        max_wal_senders: 10
+        max_replication_slots: 10
+        wal_log_hints: "on"
+        shared_buffers: 64MB
+        max_connections: 40
+  initdb:
+    - encoding: UTF8
+    - locale: C.UTF-8
+    - data-checksums
+  pg_hba:
+    - host all all 0.0.0.0/0 trust
+    - host replication all 0.0.0.0/0 trust
+
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: __NAME__:5432
+  data_dir: /var/lib/postgresql/data/pgroot
+  bin_dir: /usr/lib/postgresql/16/bin
+  authentication:
+    replication:
+      username: replicator
+      password: replicator
+    superuser:
+      username: postgres
+      password: postgres
+  parameters:
+    unix_socket_directories: /tmp

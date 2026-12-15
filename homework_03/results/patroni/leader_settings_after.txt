@@ -1,0 +1,35 @@
+ shared_buffers 
+----------------
+ 64MB
+(1 row)
+
+ wal_log_hints 
+---------------
+ on
+(1 row)
+
+ hot_standby_feedback 
+----------------------
+ on
+(1 row)
+
+ wal_level 
+-----------
+ replica
+(1 row)
+
+ max_connections 
+-----------------
+ 40
+(1 row)
+
+ markers 
+---------
+       2
+(1 row)
+
+ pg_is_in_recovery 
+-------------------
+ f
+(1 row)
+

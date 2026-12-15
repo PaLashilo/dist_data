@@ -1,0 +1,34 @@
+{
+  "members": [
+    {
+      "name": "pg1",
+      "role": "leader",
+      "state": "running",
+      "api_url": "http://127.0.0.1:8008/patroni",
+      "host": "127.0.0.1",
+      "port": 5433,
+      "timeline": 1
+    },
+    {
+      "name": "pg2",
+      "role": "replica",
+      "state": "running",
+      "api_url": "http://127.0.0.1:8009/patroni",
+      "host": "127.0.0.1",
+      "port": 5434,
+      "timeline": 1,
+      "lag": 0
+    },
+    {
+      "name": "pg3",
+      "role": "replica",
+      "state": "running",
+      "api_url": "http://127.0.0.1:8010/patroni",
+      "host": "127.0.0.1",
+      "port": 5435,
+      "timeline": 1,
+      "lag": 0
+    }
+  ],
+  "scope": "hw3"
+}

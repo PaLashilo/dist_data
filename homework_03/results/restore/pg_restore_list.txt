@@ -1,0 +1,97 @@
+;
+; Archive created at 2026-12-15 16:19:12 UTC
+;     dbname: homework03
+;     TOC Entries: 86
+;     Compression: gzip
+;     Dump Version: 1.15-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+;     Dumped by pg_dump version: 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+;
+;
+; Selected TOC Entries:
+;
+6; 2615 16392 SCHEMA - mart ubuntu
+219; 1259 16422 TABLE mart dim_date ubuntu
+217; 1259 16402 TABLE mart dim_tariff ubuntu
+218; 1259 16414 TABLE mart dim_vehicle ubuntu
+216; 1259 16393 TABLE mart dim_zone ubuntu
+220; 1259 16430 TABLE mart fact_trip ubuntu
+3575; 0 0 COMMENT mart TABLE fact_trip ubuntu
+3576; 0 0 COMMENT mart COLUMN fact_trip.trip_date ubuntu
+3577; 0 0 COMMENT mart COLUMN fact_trip.revenue_rub ubuntu
+3578; 0 0 COMMENT mart COLUMN fact_trip.duration_min ubuntu
+3579; 0 0 COMMENT mart COLUMN fact_trip.distance_km ubuntu
+3580; 0 0 COMMENT mart COLUMN fact_trip.overage_flag ubuntu
+221; 1259 16455 TABLE mart fact_trip_idx ubuntu
+222; 1259 16481 TABLE mart fact_trip_part ubuntu
+223; 1259 16506 TABLE mart fact_trip_part_2025_01 ubuntu
+224; 1259 16525 TABLE mart fact_trip_part_2025_02 ubuntu
+225; 1259 16544 TABLE mart fact_trip_part_2025_03 ubuntu
+226; 1259 16563 TABLE mart fact_trip_part_2025_04 ubuntu
+227; 1259 16582 TABLE mart fact_trip_part_2025_05 ubuntu
+228; 1259 16601 TABLE mart fact_trip_part_2025_06 ubuntu
+3297; 0 0 TABLE ATTACH mart fact_trip_part_2025_01 ubuntu
+3298; 0 0 TABLE ATTACH mart fact_trip_part_2025_02 ubuntu
+3299; 0 0 TABLE ATTACH mart fact_trip_part_2025_03 ubuntu
+3300; 0 0 TABLE ATTACH mart fact_trip_part_2025_04 ubuntu
+3301; 0 0 TABLE ATTACH mart fact_trip_part_2025_05 ubuntu
+3302; 0 0 TABLE ATTACH mart fact_trip_part_2025_06 ubuntu
+3560; 0 16422 TABLE DATA mart dim_date ubuntu
+3558; 0 16402 TABLE DATA mart dim_tariff ubuntu
+3559; 0 16414 TABLE DATA mart dim_vehicle ubuntu
+3557; 0 16393 TABLE DATA mart dim_zone ubuntu
+3561; 0 16430 TABLE DATA mart fact_trip ubuntu
+3562; 0 16455 TABLE DATA mart fact_trip_idx ubuntu
+3563; 0 16506 TABLE DATA mart fact_trip_part_2025_01 ubuntu
+3564; 0 16525 TABLE DATA mart fact_trip_part_2025_02 ubuntu
+3565; 0 16544 TABLE DATA mart fact_trip_part_2025_03 ubuntu
+3566; 0 16563 TABLE DATA mart fact_trip_part_2025_04 ubuntu
+3567; 0 16582 TABLE DATA mart fact_trip_part_2025_05 ubuntu
+3568; 0 16601 TABLE DATA mart fact_trip_part_2025_06 ubuntu
+3366; 2606 16429 CONSTRAINT mart dim_date dim_date_pkey ubuntu
+3360; 2606 16411 CONSTRAINT mart dim_tariff dim_tariff_pkey ubuntu
+3362; 2606 16413 CONSTRAINT mart dim_tariff dim_tariff_tariff_name_key ubuntu
+3364; 2606 16421 CONSTRAINT mart dim_vehicle dim_vehicle_pkey ubuntu
+3356; 2606 16399 CONSTRAINT mart dim_zone dim_zone_pkey ubuntu
+3358; 2606 16401 CONSTRAINT mart dim_zone dim_zone_zone_name_key ubuntu
+3370; 2606 16464 CONSTRAINT mart fact_trip_idx fact_trip_idx_pkey ubuntu
+3373; 2606 16490 CONSTRAINT mart fact_trip_part fact_trip_part_pkey ubuntu
+3376; 2606 16515 CONSTRAINT mart fact_trip_part_2025_01 fact_trip_part_2025_01_pkey ubuntu
+3379; 2606 16534 CONSTRAINT mart fact_trip_part_2025_02 fact_trip_part_2025_02_pkey ubuntu
+3382; 2606 16553 CONSTRAINT mart fact_trip_part_2025_03 fact_trip_part_2025_03_pkey ubuntu
+3385; 2606 16572 CONSTRAINT mart fact_trip_part_2025_04 fact_trip_part_2025_04_pkey ubuntu
+3388; 2606 16591 CONSTRAINT mart fact_trip_part_2025_05 fact_trip_part_2025_05_pkey ubuntu
+3391; 2606 16610 CONSTRAINT mart fact_trip_part_2025_06 fact_trip_part_2025_06_pkey ubuntu
+3368; 2606 16439 CONSTRAINT mart fact_trip fact_trip_pkey ubuntu
+3371; 1259 16480 INDEX mart fact_trip_idx_zone_date ubuntu
+3374; 1259 16620 INDEX mart fact_trip_part_zone_date ubuntu
+3377; 1259 16621 INDEX mart fact_trip_part_2025_01_zone_id_trip_date_idx ubuntu
+3380; 1259 16622 INDEX mart fact_trip_part_2025_02_zone_id_trip_date_idx ubuntu
+3383; 1259 16623 INDEX mart fact_trip_part_2025_03_zone_id_trip_date_idx ubuntu
+3386; 1259 16624 INDEX mart fact_trip_part_2025_04_zone_id_trip_date_idx ubuntu
+3389; 1259 16625 INDEX mart fact_trip_part_2025_05_zone_id_trip_date_idx ubuntu
+3392; 1259 16626 INDEX mart fact_trip_part_2025_06_zone_id_trip_date_idx ubuntu
+3393; 0 0 INDEX ATTACH mart fact_trip_part_2025_01_pkey ubuntu
+3394; 0 0 INDEX ATTACH mart fact_trip_part_2025_01_zone_id_trip_date_idx ubuntu
+3395; 0 0 INDEX ATTACH mart fact_trip_part_2025_02_pkey ubuntu
+3396; 0 0 INDEX ATTACH mart fact_trip_part_2025_02_zone_id_trip_date_idx ubuntu
+3397; 0 0 INDEX ATTACH mart fact_trip_part_2025_03_pkey ubuntu
+3398; 0 0 INDEX ATTACH mart fact_trip_part_2025_03_zone_id_trip_date_idx ubuntu
+3399; 0 0 INDEX ATTACH mart fact_trip_part_2025_04_pkey ubuntu
+3400; 0 0 INDEX ATTACH mart fact_trip_part_2025_04_zone_id_trip_date_idx ubuntu
+3401; 0 0 INDEX ATTACH mart fact_trip_part_2025_05_pkey ubuntu
+3402; 0 0 INDEX ATTACH mart fact_trip_part_2025_05_zone_id_trip_date_idx ubuntu
+3403; 0 0 INDEX ATTACH mart fact_trip_part_2025_06_pkey ubuntu
+3404; 0 0 INDEX ATTACH mart fact_trip_part_2025_06_zone_id_trip_date_idx ubuntu
+3408; 2606 16470 FK CONSTRAINT mart fact_trip_idx fact_trip_idx_tariff_id_fkey ubuntu
+3409; 2606 16475 FK CONSTRAINT mart fact_trip_idx fact_trip_idx_vehicle_id_fkey ubuntu
+3410; 2606 16465 FK CONSTRAINT mart fact_trip_idx fact_trip_idx_zone_id_fkey ubuntu
+3411; 2606 16496 FK CONSTRAINT mart fact_trip_part fact_trip_part_tariff_id_fkey ubuntu
+3412; 2606 16501 FK CONSTRAINT mart fact_trip_part fact_trip_part_vehicle_id_fkey ubuntu
+3413; 2606 16491 FK CONSTRAINT mart fact_trip_part fact_trip_part_zone_id_fkey ubuntu
+3405; 2606 16445 FK CONSTRAINT mart fact_trip fact_trip_tariff_id_fkey ubuntu
+3406; 2606 16450 FK CONSTRAINT mart fact_trip fact_trip_vehicle_id_fkey ubuntu
+3407; 2606 16440 FK CONSTRAINT mart fact_trip fact_trip_zone_id_fkey ubuntu

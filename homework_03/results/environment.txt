@@ -1,0 +1,23 @@
+uname: Linux cursor 6.12.115+ #1 SMP PREEMPT_DYNAMIC Sun Dec 13 01:03:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+nproc: 4
+--- free ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        11Gi       1.8Gi       200Mi       3.2Gi       4.5Gi
+Swap:             0B          0B          0B
+--- versions ---
+psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+pg_dump (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+patroni 3.2.2
+etcd Version: 3.4.30
+Git SHA: Not provided (use ./build instead of go build)
+Go Version: go1.22.2
+Go OS/Arch: linux/amd64
+Python 3.12.3
+numpy 1.26.4
+psycopg2 2.9.9 (dt dec pq3 ext lo64)
+PIL 10.2.0
+--- lscpu model ---
+model name	: Intel(R) Xeon(R) Processor
+model name	: Intel(R) Xeon(R) Processor
+model name	: Intel(R) Xeon(R) Processor
+model name	: Intel(R) Xeon(R) Processor

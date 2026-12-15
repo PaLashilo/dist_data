@@ -1,0 +1,57 @@
+## Уровень изоляции
+сессия A: read committed
+сессия B: read committed
+
+## Сессия B читает, пока транзакция A не завершена
+id | label | amount_rub | xmin | xmax
+1 | исходная | 100.00 | 848 | 849
+
+## Сессия B читает ту же строку после COMMIT сессии A
+id | label | amount_rub | xmin | xmax
+1 | ещё не зафиксировано | 777.00 | 849 | 0
+
+## Завершение опыта видимости
+COMMIT выполнен в сессии A и в сессии B.
+
+## Ожидающая сессия в pg_stat_activity
+pid | state | wait_event_type | wait_event | blocked_by | query
+5093 | idle in transaction | Client | ClientRead | [] | 
+        UPDATE demo.session_probe
+        SET label = 'держит блокировку', amount_rub = 501.00
+        WHERE id = 1
+        
+5094 | active | Lock | transactionid | [5093] | 
+                UPDATE demo.session_probe
+                SET label = 'вторая сессия дождалась', amount_rub = 888.00
+                WHERE id = 1
+
+## pg_locks этих сессий
+pid | locktype | mode | granted | relation
+5093 | relation | RowExclusiveLock | True | demo.session_probe_pkey
+5093 | relation | RowExclusiveLock | True | demo.session_probe
+5093 | transactionid | ExclusiveLock | True | 
+5093 | virtualxid | ExclusiveLock | True | 
+5094 | transactionid | ShareLock | False | 
+5094 | relation | RowExclusiveLock | True | demo.session_probe_pkey
+5094 | relation | RowExclusiveLock | True | demo.session_probe
+5094 | transactionid | ExclusiveLock | True | 
+5094 | tuple | ExclusiveLock | True | demo.session_probe
+5094 | virtualxid | ExclusiveLock | True |
+
+## Сессия B после снятия ожидания
+{'updated': True}
+
+## Сессия B видит свою ещё не зафиксированную правку
+id | label | amount_rub
+1 | вторая сессия дождалась | 888.00
+
+## Третье соединение до COMMIT сессии B всё ещё видит зафиксированное значение A
+id | label | amount_rub
+1 | держит блокировку | 501.00
+
+## После COMMIT сессии B
+id | label | amount_rub
+1 | вторая сессия дождалась | 888.00
+
+## Незавершённых транзакций в homework03
+0

@@ -1,0 +1,35 @@
+Sort  (cost=8434.10..8434.14 rows=16 width=152) (actual time=3.830..3.831 rows=4 loops=1)
+  Sort Key: t.tariff_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=413
+  ->  HashAggregate  (cost=8433.42..8433.78 rows=16 width=152) (actual time=3.823..3.827 rows=4 loops=1)
+        Group Key: t.tariff_id, z.zone_name, tf.tariff_name
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=413
+        ->  Nested Loop  (cost=72.61..8345.50 rows=4396 width=57) (actual time=0.135..2.700 rows=4252 loops=1)
+              Buffers: shared hit=413
+              ->  Nested Loop  (cost=72.47..8244.75 rows=4396 width=41) (actual time=0.130..1.488 rows=4252 loops=1)
+                    Buffers: shared hit=405
+                    ->  Seq Scan on dim_zone z  (cost=0.00..1.15 rows=1 width=22) (actual time=0.002..0.003 rows=1 loops=1)
+                          Filter: (zone_id = 3)
+                          Rows Removed by Filter: 11
+                          Buffers: shared hit=1
+                    ->  Bitmap Heap Scan on fact_trip_idx t  (cost=72.47..8199.64 rows=4396 width=21) (actual time=0.126..0.934 rows=4252 loops=1)
+                          Recheck Cond: ((zone_id = 3) AND (trip_date >= '2025-01-06'::date) AND (trip_date < '2025-01-13'::date))
+                          Heap Blocks: exact=397
+                          Buffers: shared hit=404
+                          ->  Bitmap Index Scan on fact_trip_idx_zone_date  (cost=0.00..71.38 rows=4396 width=0) (actual time=0.087..0.087 rows=4252 loops=1)
+                                Index Cond: ((zone_id = 3) AND (trip_date >= '2025-01-06'::date) AND (trip_date < '2025-01-13'::date))
+                                Buffers: shared hit=7
+              ->  Memoize  (cost=0.14..0.16 rows=1 width=18) (actual time=0.000..0.000 rows=1 loops=4252)
+                    Cache Key: t.tariff_id
+                    Cache Mode: logical
+                    Hits: 4248  Misses: 4  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+                    Buffers: shared hit=8
+                    ->  Index Scan using dim_tariff_pkey on dim_tariff tf  (cost=0.13..0.15 rows=1 width=18) (actual time=0.001..0.001 rows=1 loops=4)
+                          Index Cond: (tariff_id = t.tariff_id)
+                          Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=7
+Planning Time: 0.152 ms
+Execution Time: 3.863 ms

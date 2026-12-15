@@ -1,0 +1,44 @@
+pg_dump: pg_dump (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+формат: custom (-Fc), двоичный архив pg_dump
+команда копии: pg_dump --format=custom --no-owner --no-privileges --file results/restore/homework03.dump --dbname homework03
+команда восстановления: pg_restore --exit-on-error --no-owner --dbname homework03_restored results/restore/homework03.dump
+код завершения pg_dump: 0
+код завершения pg_restore: 0
+размер файла, байт: 44915671
+sha256 файла: 980c14fbbd390573aa0d78e91034d5614f366f9791d599d44bffb395cddbe3a8
+исходная база сохранена: homework03
+схемы совпали: True ['mart', 'public']
+таблицы совпали: True
+индексы совпали: True (в восстановленной: 23)
+ограничения совпали: True (в восстановленной: 94)
+числа строк совпали: True
+пустых мер в факте, исходная/копия: 0 / 0
+хеши двух запросов совпали: True
+разность мультимножеств запросов: {"narrow": {"left_minus_right": 0, "right_minus_left": 0, "left_result_rows": 4, "right_result_rows": 4}, "wide": {"left_minus_right": 0, "right_minus_left": 0, "left_result_rows": 48, "right_result_rows": 48}}
+числа строк восстановленной базы:
+{
+  "dim_zone": {
+    "rows": 12
+  },
+  "dim_tariff": {
+    "rows": 4
+  },
+  "dim_vehicle": {
+    "rows": 120
+  },
+  "dim_date": {
+    "rows": 181
+  },
+  "fact_trip": {
+    "rows": 1000000,
+    "distinct_trip_id": 1000000
+  },
+  "fact_trip_idx": {
+    "rows": 1000000,
+    "distinct_trip_id": 1000000
+  },
+  "fact_trip_part": {
+    "rows": 1000000,
+    "distinct_trip_id": 1000000
+  }
+}
