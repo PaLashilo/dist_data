@@ -1,0 +1,4 @@
+INSERT на порту соединения 5433: marker_code=hw3-before-switchover note=записано на лидере до switchover written_at=2026-12-15 16:21:14.890039+00 writer_port=5433 writer_is_in_recovery=False checked_port=5433 checked_recovery=False
+
+Чтение с реплики pg2 порт 5434:
+('hw3-before-switchover', 'записано на лидере до switchover', '2026-12-15 16:21:14.890039+00', 5433, False)

@@ -1,0 +1,6 @@
+patroni_name=pg1 patroni_role=replica server_port=5433 in_recovery=True transaction_read_only=on
+  pg_stat_wal_receiver: [('streaming', '0/4000000', '0/4973328', '0/4973328', '0/4973328')]
+patroni_name=pg2 patroni_role=leader server_port=5434 in_recovery=False transaction_read_only=off
+  pg_stat_replication: [('pg1', 'streaming', 'async', '0/4973328', '0/4973328'), ('pg3', 'streaming', 'async', '0/4973328', '0/4973328')]
+patroni_name=pg3 patroni_role=replica server_port=5435 in_recovery=True transaction_read_only=on
+  pg_stat_wal_receiver: [('streaming', '0/4000000', '0/4973328', '0/4973328', '0/4973328')]

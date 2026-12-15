@@ -1,0 +1,43 @@
+Finalize GroupAggregate  (cost=24248.35..24964.55 rows=2304 width=152) (actual time=125.318..126.904 rows=48 loops=1)
+  Group Key: t.zone_id, t.tariff_id, z.zone_name, tf.tariff_name
+  Buffers: shared hit=535 read=9817 written=96
+  ->  Gather Merge  (cost=24248.35..24785.99 rows=4608 width=152) (actual time=125.306..126.766 rows=144 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=535 read=9817 written=96
+        ->  Sort  (cost=23248.33..23254.09 rows=2304 width=152) (actual time=123.665..123.670 rows=48 loops=3)
+              Sort Key: t.zone_id, t.tariff_id, z.zone_name, tf.tariff_name
+              Sort Method: quicksort  Memory: 37kB
+              Buffers: shared hit=535 read=9817 written=96
+              Worker 0:  Sort Method: quicksort  Memory: 37kB
+              Worker 1:  Sort Method: quicksort  Memory: 37kB
+              ->  Partial HashAggregate  (cost=23085.09..23119.65 rows=2304 width=152) (actual time=123.605..123.631 rows=48 loops=3)
+                    Group Key: t.zone_id, t.tariff_id, z.zone_name, tf.tariff_name
+                    Batches: 1  Memory Usage: 177kB
+                    Buffers: shared hit=505 read=9817 written=96
+                    Worker 0:  Batches: 1  Memory Usage: 177kB
+                    Worker 1:  Batches: 1  Memory Usage: 177kB
+                    ->  Hash Join  (cost=2.36..18419.83 rows=207345 width=57) (actual time=0.065..78.350 rows=165692 loops=3)
+                          Hash Cond: (t.tariff_id = tf.tariff_id)
+                          Buffers: shared hit=505 read=9817 written=96
+                          ->  Hash Join  (cost=1.27..17297.78 rows=207345 width=41) (actual time=0.044..55.791 rows=165692 loops=3)
+                                Hash Cond: (t.zone_id = z.zone_id)
+                                Buffers: shared hit=496 read=9817 written=96
+                                ->  Parallel Seq Scan on fact_trip_idx t  (cost=0.00..16560.00 rows=207345 width=21) (actual time=0.029..27.805 rows=165692 loops=3)
+                                      Filter: ((trip_date >= '2025-01-01'::date) AND (trip_date < '2025-04-01'::date))
+                                      Rows Removed by Filter: 167641
+                                      Buffers: shared hit=493 read=9817 written=96
+                                ->  Hash  (cost=1.12..1.12 rows=12 width=22) (actual time=0.006..0.006 rows=12 loops=3)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=3
+                                      ->  Seq Scan on dim_zone z  (cost=0.00..1.12 rows=12 width=22) (actual time=0.002..0.003 rows=12 loops=3)
+                                            Buffers: shared hit=3
+                          ->  Hash  (cost=1.04..1.04 rows=4 width=18) (actual time=0.009..0.009 rows=4 loops=3)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=3
+                                ->  Seq Scan on dim_tariff tf  (cost=0.00..1.04 rows=4 width=18) (actual time=0.004..0.005 rows=4 loops=3)
+                                      Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=11
+Planning Time: 0.198 ms
+Execution Time: 126.955 ms

@@ -1,0 +1,50 @@
+Finalize GroupAggregate  (cost=18228.64..18944.84 rows=2304 width=152) (actual time=126.774..128.403 rows=48 loops=1)
+  Group Key: t.zone_id, t.tariff_id, z.zone_name, tf.tariff_name
+  Buffers: shared hit=5168
+  ->  Gather Merge  (cost=18228.64..18766.28 rows=4608 width=152) (actual time=126.759..128.268 rows=144 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=5168
+        ->  Sort  (cost=17228.62..17234.38 rows=2304 width=152) (actual time=124.976..124.981 rows=48 loops=3)
+              Sort Key: t.zone_id, t.tariff_id, z.zone_name, tf.tariff_name
+              Sort Method: quicksort  Memory: 37kB
+              Buffers: shared hit=5168
+              Worker 0:  Sort Method: quicksort  Memory: 37kB
+              Worker 1:  Sort Method: quicksort  Memory: 37kB
+              ->  Partial HashAggregate  (cost=17065.38..17099.94 rows=2304 width=152) (actual time=124.909..124.937 rows=48 loops=3)
+                    Group Key: t.zone_id, t.tariff_id, z.zone_name, tf.tariff_name
+                    Batches: 1  Memory Usage: 177kB
+                    Buffers: shared hit=5138
+                    Worker 0:  Batches: 1  Memory Usage: 177kB
+                    Worker 1:  Batches: 1  Memory Usage: 177kB
+                    ->  Hash Join  (cost=2.36..12405.29 rows=207115 width=57) (actual time=0.047..79.617 rows=165692 loops=3)
+                          Hash Cond: (t.zone_id = z.zone_id)
+                          Buffers: shared hit=5138
+                          ->  Hash Join  (cost=1.09..11668.33 rows=207115 width=37) (actual time=0.033..57.011 rows=165692 loops=3)
+                                Hash Cond: (t.tariff_id = tf.tariff_id)
+                                Buffers: shared hit=5135
+                                ->  Parallel Append  (cost=0.00..10547.53 rows=207114 width=21) (actual time=0.008..34.433 rows=165692 loops=3)
+                                      Buffers: shared hit=5126
+                                      ->  Parallel Seq Scan on fact_trip_part_2025_03 t_3  (cost=0.00..3286.37 rows=101025 width=21) (actual time=0.007..7.756 rows=57247 loops=3)
+                                            Filter: ((trip_date >= '2025-01-01'::date) AND (trip_date < '2025-04-01'::date))
+                                            Buffers: shared hit=1771
+                                      ->  Parallel Seq Scan on fact_trip_part_2025_01 t_1  (cost=0.00..3269.45 rows=100496 width=21) (actual time=0.005..11.479 rows=85422 loops=2)
+                                            Filter: ((trip_date >= '2025-01-01'::date) AND (trip_date < '2025-04-01'::date))
+                                            Buffers: shared hit=1762
+                                      ->  Parallel Seq Scan on fact_trip_part_2025_02 t_2  (cost=0.00..2956.15 rows=90876 width=21) (actual time=0.006..20.250 rows=154490 loops=1)
+                                            Filter: ((trip_date >= '2025-01-01'::date) AND (trip_date < '2025-04-01'::date))
+                                            Buffers: shared hit=1593
+                                ->  Hash  (cost=1.04..1.04 rows=4 width=18) (actual time=0.008..0.008 rows=4 loops=3)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=3
+                                      ->  Seq Scan on dim_tariff tf  (cost=0.00..1.04 rows=4 width=18) (actual time=0.003..0.004 rows=4 loops=3)
+                                            Buffers: shared hit=3
+                          ->  Hash  (cost=1.12..1.12 rows=12 width=22) (actual time=0.006..0.007 rows=12 loops=3)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=3
+                                ->  Seq Scan on dim_zone z  (cost=0.00..1.12 rows=12 width=22) (actual time=0.002..0.003 rows=12 loops=3)
+                                      Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=13
+Planning Time: 0.338 ms
+Execution Time: 128.464 ms

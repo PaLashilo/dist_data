@@ -1,0 +1,9 @@
+Новый лидер по Patroni: pg2 порт 5434
+Прежний маркер на новом лидере:
+('hw3-before-switchover', 'записано на лидере до switchover', '2026-12-15 16:21:14.890039+00', 5433, False)
+
+INSERT на порту соединения 5434: marker_code=hw3-after-switchover note=записано на новом лидере после switchover written_at=2026-12-15 16:21:29.778015+00 writer_port=5434 writer_is_in_recovery=False checked_port=5434 checked_recovery=False
+
+Текущая реплика pg1 порт 5433:
+('hw3-before-switchover', 'записано на лидере до switchover', '2026-12-15 16:21:14.890039+00', 5433, False)
+('hw3-after-switchover', 'записано на новом лидере после switchover', '2026-12-15 16:21:29.778015+00', 5434, False)

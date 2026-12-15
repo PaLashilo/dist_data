@@ -1,0 +1,5 @@
+tariff_id,tariff_name,included_minutes,minute_price_rub,fixed_fee_rub
+1,Поминутный,0,12.00,40.00
+2,Пакет 60,60,9.00,390.00
+3,Пакет 180,180,7.00,990.00
+4,Экспресс,20,18.00,60.00

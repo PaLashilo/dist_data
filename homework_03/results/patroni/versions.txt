@@ -1,0 +1,5 @@
+patroni 3.2.2
+etcd Version: 3.4.30
+Git SHA: Not provided (use ./build instead of go build)
+Go Version: go1.22.2
+Go OS/Arch: linux/amd64

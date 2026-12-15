@@ -1,0 +1,111 @@
+{
+  "pg_dump_version": "pg_dump (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+  "format": "custom (-Fc), двоичный архив pg_dump",
+  "dump_command": "pg_dump --format=custom --no-owner --no-privileges --file results/restore/homework03.dump --dbname homework03",
+  "restore_command": "pg_restore --exit-on-error --no-owner --dbname homework03_restored results/restore/homework03.dump",
+  "dump_exit_code": 0,
+  "restore_exit_code": 0,
+  "dump_bytes": 44915671,
+  "dump_sha256": "980c14fbbd390573aa0d78e91034d5614f366f9791d599d44bffb395cddbe3a8",
+  "source_database_kept": "homework03",
+  "restored_database": "homework03_restored",
+  "schemas_equal": true,
+  "tables_equal": true,
+  "indexes_equal": true,
+  "constraints_equal": true,
+  "counts_equal": true,
+  "query_sha256_equal": true,
+  "null_measures_source": 0,
+  "null_measures_restored": 0,
+  "query_multiset_diff": {
+    "narrow": {
+      "left_minus_right": 0,
+      "right_minus_left": 0,
+      "left_result_rows": 4,
+      "right_result_rows": 4
+    },
+    "wide": {
+      "left_minus_right": 0,
+      "right_minus_left": 0,
+      "left_result_rows": 48,
+      "right_result_rows": 48
+    }
+  },
+  "source_counts": {
+    "dim_zone": {
+      "rows": 12
+    },
+    "dim_tariff": {
+      "rows": 4
+    },
+    "dim_vehicle": {
+      "rows": 120
+    },
+    "dim_date": {
+      "rows": 181
+    },
+    "fact_trip": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000
+    },
+    "fact_trip_idx": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000
+    },
+    "fact_trip_part": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000
+    }
+  },
+  "restored_counts": {
+    "dim_zone": {
+      "rows": 12
+    },
+    "dim_tariff": {
+      "rows": 4
+    },
+    "dim_vehicle": {
+      "rows": 120
+    },
+    "dim_date": {
+      "rows": 181
+    },
+    "fact_trip": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000
+    },
+    "fact_trip_idx": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000
+    },
+    "fact_trip_part": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000
+    }
+  },
+  "source_schemas": [
+    "mart",
+    "public"
+  ],
+  "restored_schemas": [
+    "mart",
+    "public"
+  ],
+  "restored_tables": [
+    "mart.dim_date",
+    "mart.dim_tariff",
+    "mart.dim_vehicle",
+    "mart.dim_zone",
+    "mart.fact_trip",
+    "mart.fact_trip_idx",
+    "mart.fact_trip_part",
+    "mart.fact_trip_part_2025_01",
+    "mart.fact_trip_part_2025_02",
+    "mart.fact_trip_part_2025_03",
+    "mart.fact_trip_part_2025_04",
+    "mart.fact_trip_part_2025_05",
+    "mart.fact_trip_part_2025_06"
+  ],
+  "restored_index_count": 23,
+  "restored_constraint_count": 94
+}

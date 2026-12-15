@@ -1,0 +1,61 @@
+# Учебный узел Patroni. Плейсхолдеры подставляет scripts/patroni_demo.py.
+# DCS — etcd3 (протокол v3 по HTTP). Один etcd на этом стенде не является
+# отказоустойчивым DCS: он нужен, чтобы Patroni мог выбирать лидера.
+# Аутентификация trust только для 127.0.0.1 и только для локального стенда.
+
+scope: hw3
+namespace: /service/
+name: pg3
+
+log:
+  level: INFO
+
+restapi:
+  listen: 127.0.0.1:8010
+  connect_address: 127.0.0.1:8010
+
+etcd3:
+  host: 127.0.0.1:2379
+
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+      parameters:
+        wal_level: replica
+        hot_standby: "on"
+        hot_standby_feedback: "on"
+        max_wal_senders: 10
+        max_replication_slots: 10
+        wal_log_hints: "on"
+        shared_buffers: 64MB
+        max_connections: 40
+  initdb:
+    - encoding: UTF8
+    - locale: C.UTF-8
+    - data-checksums
+  pg_hba:
+    - host all all 127.0.0.1/32 trust
+    - host replication all 127.0.0.1/32 trust
+    - local all all trust
+    - local replication all trust
+
+postgresql:
+  listen: 127.0.0.1:5435
+  connect_address: 127.0.0.1:5435
+  data_dir: /agent/repos/dist_data/homework_03/runtime/patroni/data/pg3
+  bin_dir: /usr/lib/postgresql/16/bin
+  authentication:
+    replication:
+      username: replicator
+      password: replicator
+    superuser:
+      username: postgres
+      password: postgres
+  parameters:
+    unix_socket_directories: /tmp

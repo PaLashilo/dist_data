@@ -1,0 +1,789 @@
+{
+  "settings": {
+    "server_version": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+    "shared_buffers": "128MB",
+    "work_mem": "4MB",
+    "maintenance_work_mem": "64MB",
+    "effective_cache_size": "4GB",
+    "random_page_cost": "4",
+    "seq_page_cost": "1",
+    "cpu_tuple_cost": "0.01",
+    "max_parallel_workers_per_gather": "2",
+    "max_parallel_workers": "8",
+    "jit": "off",
+    "enable_seqscan": "on",
+    "enable_indexscan": "on",
+    "enable_bitmapscan": "on",
+    "enable_partition_pruning": "on",
+    "TimeZone": "Etc/UTC"
+  },
+  "filter_counts": {
+    "fact_rows": 1000000,
+    "narrow_suitable_rows": 4252,
+    "wide_suitable_rows": 497076,
+    "narrow_share": 0.004252,
+    "wide_share": 0.497076
+  },
+  "measurements": {
+    "fact_trip": {
+      "narrow": {
+        "server_execution_ms": [
+          26.167,
+          26.312,
+          26.2,
+          26.036,
+          26.136
+        ],
+        "server_median_ms": 26.167,
+        "client_fetch_ms": [
+          26.232554999978674,
+          26.328054000032353,
+          25.833606000105647,
+          25.801089000083266,
+          25.8949549998988
+        ],
+        "client_median_ms": 25.8949549998988,
+        "planning_ms_first_measured_explain": 0.175,
+        "planner_cost_startup": 19217.83,
+        "planner_cost_total": 19217.87,
+        "result_rows": 4,
+        "scan_lines": [
+          "->  Seq Scan on dim_zone z  (cost=0.00..1.15 rows=1 width=22) (actual time=0.002..0.004 rows=1 loops=1)",
+          "->  Parallel Seq Scan on fact_trip t  (cost=0.00..17619.67 rows=1832 width=21) (actual time=0.571..22.130 rows=1417 loops=3)",
+          "->  Seq Scan on dim_tariff tf  (cost=0.00..1.04 rows=4 width=18) (actual time=0.002..0.003 rows=4 loops=1)"
+        ],
+        "partitions_in_plan": [],
+        "subplans_removed": null,
+        "result_sha256": "ca2ad45f05da408035811d7c1b36e92c83402bdd69921594e00909b7c8640506",
+        "warmup": "один SELECT отброшен до серии EXPLAIN ANALYZE и до серии получения ответа",
+        "server_time_meaning": "Execution Time из EXPLAIN (ANALYZE, BUFFERS), миллисекунды сервера",
+        "client_time_meaning": "perf_counter вокруг execute+fetchall бизнес-запроса, миллисекунды клиента",
+        "planner_cost_meaning": "оценка планировщика cost, не время"
+      },
+      "wide": {
+        "server_execution_ms": [
+          127.477,
+          127.788,
+          128.652,
+          127.616,
+          127.36
+        ],
+        "server_median_ms": 127.616,
+        "client_fetch_ms": [
+          93.6216320000085,
+          92.08276599997589,
+          91.52681400007623,
+          91.34589899997536,
+          91.02223499996853
+        ],
+        "client_median_ms": 91.52681400007623,
+        "planning_ms_first_measured_explain": 0.211,
+        "planner_cost_startup": 24180.31,
+        "planner_cost_total": 24896.5,
+        "result_rows": 48,
+        "scan_lines": [
+          "->  Parallel Seq Scan on fact_trip t  (cost=0.00..16578.00 rows=204610 width=21) (actual time=0.016..27.266 rows=165692 loops=3)",
+          "->  Seq Scan on dim_zone z  (cost=0.00..1.12 rows=12 width=22) (actual time=0.003..0.004 rows=12 loops=3)",
+          "->  Seq Scan on dim_tariff tf  (cost=0.00..1.04 rows=4 width=18) (actual time=0.004..0.005 rows=4 loops=3)"
+        ],
+        "partitions_in_plan": [],
+        "subplans_removed": null,
+        "result_sha256": "18a0e120c186ae35e028117b9a0f04803c886bba1ed0a6bf95a9a8b8c9a8800f",
+        "warmup": "один SELECT отброшен до серии EXPLAIN ANALYZE и до серии получения ответа",
+        "server_time_meaning": "Execution Time из EXPLAIN (ANALYZE, BUFFERS), миллисекунды сервера",
+        "client_time_meaning": "perf_counter вокруг execute+fetchall бизнес-запроса, миллисекунды клиента",
+        "planner_cost_meaning": "оценка планировщика cost, не время"
+      }
+    },
+    "fact_trip_idx": {
+      "narrow": {
+        "server_execution_ms": [
+          3.863,
+          3.734,
+          3.661,
+          3.614,
+          3.651
+        ],
+        "server_median_ms": 3.661,
+        "client_fetch_ms": [
+          2.652776999980233,
+          2.6514840000118056,
+          2.611799000078463,
+          2.6263879999532946,
+          2.625759000011385
+        ],
+        "client_median_ms": 2.6263879999532946,
+        "planning_ms_first_measured_explain": 0.152,
+        "planner_cost_startup": 8434.1,
+        "planner_cost_total": 8434.14,
+        "result_rows": 4,
+        "scan_lines": [
+          "->  Seq Scan on dim_zone z  (cost=0.00..1.15 rows=1 width=22) (actual time=0.002..0.003 rows=1 loops=1)",
+          "->  Bitmap Heap Scan on fact_trip_idx t  (cost=72.47..8199.64 rows=4396 width=21) (actual time=0.126..0.934 rows=4252 loops=1)",
+          "->  Bitmap Index Scan on fact_trip_idx_zone_date  (cost=0.00..71.38 rows=4396 width=0) (actual time=0.087..0.087 rows=4252 loops=1)",
+          "->  Index Scan using dim_tariff_pkey on dim_tariff tf  (cost=0.13..0.15 rows=1 width=18) (actual time=0.001..0.001 rows=1 loops=4)"
+        ],
+        "partitions_in_plan": [],
+        "subplans_removed": null,
+        "result_sha256": "ca2ad45f05da408035811d7c1b36e92c83402bdd69921594e00909b7c8640506",
+        "warmup": "один SELECT отброшен до серии EXPLAIN ANALYZE и до серии получения ответа",
+        "server_time_meaning": "Execution Time из EXPLAIN (ANALYZE, BUFFERS), миллисекунды сервера",
+        "client_time_meaning": "perf_counter вокруг execute+fetchall бизнес-запроса, миллисекунды клиента",
+        "planner_cost_meaning": "оценка планировщика cost, не время"
+      },
+      "wide": {
+        "server_execution_ms": [
+          126.955,
+          128.824,
+          130.518,
+          126.901,
+          126.703
+        ],
+        "server_median_ms": 126.955,
+        "client_fetch_ms": [
+          92.05866599995716,
+          92.4280289999615,
+          92.07273800006988,
+          92.5976900000478,
+          92.08649999993668
+        ],
+        "client_median_ms": 92.08649999993668,
+        "planning_ms_first_measured_explain": 0.198,
+        "planner_cost_startup": 24248.35,
+        "planner_cost_total": 24964.55,
+        "result_rows": 48,
+        "scan_lines": [
+          "->  Parallel Seq Scan on fact_trip_idx t  (cost=0.00..16560.00 rows=207345 width=21) (actual time=0.029..27.805 rows=165692 loops=3)",
+          "->  Seq Scan on dim_zone z  (cost=0.00..1.12 rows=12 width=22) (actual time=0.002..0.003 rows=12 loops=3)",
+          "->  Seq Scan on dim_tariff tf  (cost=0.00..1.04 rows=4 width=18) (actual time=0.004..0.005 rows=4 loops=3)"
+        ],
+        "partitions_in_plan": [],
+        "subplans_removed": null,
+        "result_sha256": "18a0e120c186ae35e028117b9a0f04803c886bba1ed0a6bf95a9a8b8c9a8800f",
+        "warmup": "один SELECT отброшен до серии EXPLAIN ANALYZE и до серии получения ответа",
+        "server_time_meaning": "Execution Time из EXPLAIN (ANALYZE, BUFFERS), миллисекунды сервера",
+        "client_time_meaning": "perf_counter вокруг execute+fetchall бизнес-запроса, миллисекунды клиента",
+        "planner_cost_meaning": "оценка планировщика cost, не время"
+      }
+    },
+    "fact_trip_part": {
+      "narrow": {
+        "server_execution_ms": [
+          3.133,
+          3.025,
+          2.986,
+          2.993,
+          2.974
+        ],
+        "server_median_ms": 2.993,
+        "client_fetch_ms": [
+          2.3589919999267295,
+          2.3826280000776023,
+          2.346461999991334,
+          2.3555040000928784,
+          2.3633399999880567
+        ],
+        "client_median_ms": 2.3589919999267295,
+        "planning_ms_first_measured_explain": 0.195,
+        "planner_cost_startup": 2058.75,
+        "planner_cost_total": 2058.79,
+        "result_rows": 4,
+        "scan_lines": [
+          "->  Seq Scan on dim_zone z  (cost=0.00..1.15 rows=1 width=22) (actual time=0.001..0.002 rows=1 loops=1)",
+          "->  Bitmap Heap Scan on fact_trip_part_2025_01 t  (cost=70.19..1906.16 rows=4227 width=21) (actual time=0.122..1.010 rows=4252 loops=1)",
+          "->  Bitmap Index Scan on fact_trip_part_2025_01_zone_id_trip_date_idx  (cost=0.00..69.13 rows=4227 width=0) (actual time=0.084..0.084 rows=4252 loops=1)",
+          "->  Seq Scan on dim_tariff tf  (cost=0.00..1.04 rows=4 width=18) (actual time=0.002..0.002 rows=4 loops=1)"
+        ],
+        "partitions_in_plan": [
+          "fact_trip_part_2025_01"
+        ],
+        "subplans_removed": null,
+        "result_sha256": "ca2ad45f05da408035811d7c1b36e92c83402bdd69921594e00909b7c8640506",
+        "warmup": "один SELECT отброшен до серии EXPLAIN ANALYZE и до серии получения ответа",
+        "server_time_meaning": "Execution Time из EXPLAIN (ANALYZE, BUFFERS), миллисекунды сервера",
+        "client_time_meaning": "perf_counter вокруг execute+fetchall бизнес-запроса, миллисекунды клиента",
+        "planner_cost_meaning": "оценка планировщика cost, не время"
+      },
+      "wide": {
+        "server_execution_ms": [
+          128.464,
+          128.147,
+          128.434,
+          129.231,
+          128.327
+        ],
+        "server_median_ms": 128.434,
+        "client_fetch_ms": [
+          82.26566300004379,
+          81.24152199991386,
+          81.30314699997143,
+          81.07786899995517,
+          81.30799700006719
+        ],
+        "client_median_ms": 81.30314699997143,
+        "planning_ms_first_measured_explain": 0.338,
+        "planner_cost_startup": 18228.64,
+        "planner_cost_total": 18944.84,
+        "result_rows": 48,
+        "scan_lines": [
+          "->  Parallel Append  (cost=0.00..10547.53 rows=207114 width=21) (actual time=0.008..34.433 rows=165692 loops=3)",
+          "->  Parallel Seq Scan on fact_trip_part_2025_03 t_3  (cost=0.00..3286.37 rows=101025 width=21) (actual time=0.007..7.756 rows=57247 loops=3)",
+          "->  Parallel Seq Scan on fact_trip_part_2025_01 t_1  (cost=0.00..3269.45 rows=100496 width=21) (actual time=0.005..11.479 rows=85422 loops=2)",
+          "->  Parallel Seq Scan on fact_trip_part_2025_02 t_2  (cost=0.00..2956.15 rows=90876 width=21) (actual time=0.006..20.250 rows=154490 loops=1)",
+          "->  Seq Scan on dim_tariff tf  (cost=0.00..1.04 rows=4 width=18) (actual time=0.003..0.004 rows=4 loops=3)",
+          "->  Seq Scan on dim_zone z  (cost=0.00..1.12 rows=12 width=22) (actual time=0.002..0.003 rows=12 loops=3)"
+        ],
+        "partitions_in_plan": [
+          "fact_trip_part_2025_01",
+          "fact_trip_part_2025_02",
+          "fact_trip_part_2025_03"
+        ],
+        "subplans_removed": null,
+        "result_sha256": "18a0e120c186ae35e028117b9a0f04803c886bba1ed0a6bf95a9a8b8c9a8800f",
+        "warmup": "один SELECT отброшен до серии EXPLAIN ANALYZE и до серии получения ответа",
+        "server_time_meaning": "Execution Time из EXPLAIN (ANALYZE, BUFFERS), миллисекунды сервера",
+        "client_time_meaning": "perf_counter вокруг execute+fetchall бизнес-запроса, миллисекунды клиента",
+        "planner_cost_meaning": "оценка планировщика cost, не время"
+      }
+    }
+  },
+  "result_hashes": {
+    "fact_trip": {
+      "narrow": "ca2ad45f05da408035811d7c1b36e92c83402bdd69921594e00909b7c8640506",
+      "wide": "18a0e120c186ae35e028117b9a0f04803c886bba1ed0a6bf95a9a8b8c9a8800f"
+    },
+    "fact_trip_idx": {
+      "narrow": "ca2ad45f05da408035811d7c1b36e92c83402bdd69921594e00909b7c8640506",
+      "wide": "18a0e120c186ae35e028117b9a0f04803c886bba1ed0a6bf95a9a8b8c9a8800f"
+    },
+    "fact_trip_part": {
+      "narrow": "ca2ad45f05da408035811d7c1b36e92c83402bdd69921594e00909b7c8640506",
+      "wide": "18a0e120c186ae35e028117b9a0f04803c886bba1ed0a6bf95a9a8b8c9a8800f"
+    }
+  },
+  "equality_queries": {
+    "narrow:fact_trip_vs_fact_trip_idx": {
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    },
+    "narrow:fact_trip_vs_fact_trip_part": {
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    },
+    "wide:fact_trip_vs_fact_trip_idx": {
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    },
+    "wide:fact_trip_vs_fact_trip_part": {
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    }
+  },
+  "fingerprints": {
+    "fact_trip": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000,
+      "sum_revenue_rub": "467376764.00",
+      "sum_duration_min": 46985270,
+      "sum_distance_km": "17608354.49",
+      "sum_overage_flag": 568593,
+      "min_trip_date": "2025-01-01",
+      "max_trip_date": "2025-06-30",
+      "null_measures": 0
+    },
+    "fact_trip_idx": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000,
+      "sum_revenue_rub": "467376764.00",
+      "sum_duration_min": 46985270,
+      "sum_distance_km": "17608354.49",
+      "sum_overage_flag": 568593,
+      "min_trip_date": "2025-01-01",
+      "max_trip_date": "2025-06-30",
+      "null_measures": 0
+    },
+    "fact_trip_part": {
+      "rows": 1000000,
+      "distinct_trip_id": 1000000,
+      "sum_revenue_rub": "467376764.00",
+      "sum_duration_min": 46985270,
+      "sum_distance_km": "17608354.49",
+      "sum_overage_flag": 568593,
+      "min_trip_date": "2025-01-01",
+      "max_trip_date": "2025-06-30",
+      "null_measures": 0
+    }
+  },
+  "equality_tables": {
+    "fact_trip_vs_fact_trip_idx": {
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    },
+    "fact_trip_vs_fact_trip_part": {
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    }
+  },
+  "sizes": [
+    {
+      "name": "dim_date",
+      "kind": "r",
+      "relation_bytes": 8192,
+      "total_bytes": 24576
+    },
+    {
+      "name": "dim_date_pkey",
+      "kind": "i",
+      "relation_bytes": 16384,
+      "total_bytes": 16384
+    },
+    {
+      "name": "dim_tariff",
+      "kind": "r",
+      "relation_bytes": 8192,
+      "total_bytes": 49152
+    },
+    {
+      "name": "dim_tariff_pkey",
+      "kind": "i",
+      "relation_bytes": 16384,
+      "total_bytes": 16384
+    },
+    {
+      "name": "dim_tariff_tariff_name_key",
+      "kind": "i",
+      "relation_bytes": 16384,
+      "total_bytes": 16384
+    },
+    {
+      "name": "dim_vehicle",
+      "kind": "r",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "name": "dim_vehicle_pkey",
+      "kind": "i",
+      "relation_bytes": 16384,
+      "total_bytes": 16384
+    },
+    {
+      "name": "dim_zone",
+      "kind": "r",
+      "relation_bytes": 8192,
+      "total_bytes": 49152
+    },
+    {
+      "name": "dim_zone_pkey",
+      "kind": "i",
+      "relation_bytes": 16384,
+      "total_bytes": 16384
+    },
+    {
+      "name": "dim_zone_zone_name_key",
+      "kind": "i",
+      "relation_bytes": 16384,
+      "total_bytes": 16384
+    },
+    {
+      "name": "fact_trip",
+      "kind": "r",
+      "relation_bytes": 84606976,
+      "total_bytes": 113565696
+    },
+    {
+      "name": "fact_trip_idx",
+      "kind": "r",
+      "relation_bytes": 84459520,
+      "total_bytes": 120676352
+    },
+    {
+      "name": "fact_trip_idx_pkey",
+      "kind": "i",
+      "relation_bytes": 28917760,
+      "total_bytes": 28917760
+    },
+    {
+      "name": "fact_trip_idx_zone_date",
+      "kind": "i",
+      "relation_bytes": 7258112,
+      "total_bytes": 7258112
+    },
+    {
+      "name": "fact_trip_part",
+      "kind": "p",
+      "relation_bytes": 0,
+      "total_bytes": 0
+    },
+    {
+      "name": "fact_trip_part_2025_01",
+      "kind": "r",
+      "relation_bytes": 14434304,
+      "total_bytes": 22675456
+    },
+    {
+      "name": "fact_trip_part_2025_01_pkey",
+      "kind": "i",
+      "relation_bytes": 6963200,
+      "total_bytes": 6963200
+    },
+    {
+      "name": "fact_trip_part_2025_01_zone_id_trip_date_idx",
+      "kind": "i",
+      "relation_bytes": 1253376,
+      "total_bytes": 1253376
+    },
+    {
+      "name": "fact_trip_part_2025_02",
+      "kind": "r",
+      "relation_bytes": 13049856,
+      "total_bytes": 20332544
+    },
+    {
+      "name": "fact_trip_part_2025_02_pkey",
+      "kind": "i",
+      "relation_bytes": 6119424,
+      "total_bytes": 6119424
+    },
+    {
+      "name": "fact_trip_part_2025_02_zone_id_trip_date_idx",
+      "kind": "i",
+      "relation_bytes": 1138688,
+      "total_bytes": 1138688
+    },
+    {
+      "name": "fact_trip_part_2025_03",
+      "kind": "r",
+      "relation_bytes": 14508032,
+      "total_bytes": 22732800
+    },
+    {
+      "name": "fact_trip_part_2025_03_pkey",
+      "kind": "i",
+      "relation_bytes": 6946816,
+      "total_bytes": 6946816
+    },
+    {
+      "name": "fact_trip_part_2025_03_zone_id_trip_date_idx",
+      "kind": "i",
+      "relation_bytes": 1253376,
+      "total_bytes": 1253376
+    },
+    {
+      "name": "fact_trip_part_2025_04",
+      "kind": "r",
+      "relation_bytes": 14000128,
+      "total_bytes": 21889024
+    },
+    {
+      "name": "fact_trip_part_2025_04_pkey",
+      "kind": "i",
+      "relation_bytes": 6651904,
+      "total_bytes": 6651904
+    },
+    {
+      "name": "fact_trip_part_2025_04_zone_id_trip_date_idx",
+      "kind": "i",
+      "relation_bytes": 1212416,
+      "total_bytes": 1212416
+    },
+    {
+      "name": "fact_trip_part_2025_05",
+      "kind": "r",
+      "relation_bytes": 14491648,
+      "total_bytes": 22880256
+    },
+    {
+      "name": "fact_trip_part_2025_05_pkey",
+      "kind": "i",
+      "relation_bytes": 7110656,
+      "total_bytes": 7110656
+    },
+    {
+      "name": "fact_trip_part_2025_05_zone_id_trip_date_idx",
+      "kind": "i",
+      "relation_bytes": 1253376,
+      "total_bytes": 1253376
+    },
+    {
+      "name": "fact_trip_part_2025_06",
+      "kind": "r",
+      "relation_bytes": 13991936,
+      "total_bytes": 21790720
+    },
+    {
+      "name": "fact_trip_part_2025_06_pkey",
+      "kind": "i",
+      "relation_bytes": 6569984,
+      "total_bytes": 6569984
+    },
+    {
+      "name": "fact_trip_part_2025_06_zone_id_trip_date_idx",
+      "kind": "i",
+      "relation_bytes": 1204224,
+      "total_bytes": 1204224
+    },
+    {
+      "name": "fact_trip_pkey",
+      "kind": "i",
+      "relation_bytes": 28917760,
+      "total_bytes": 28917760
+    }
+  ],
+  "analyze_stats": [
+    {
+      "relname": "dim_date",
+      "n_live_tup": 181,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:41.673445+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "dim_tariff",
+      "n_live_tup": 4,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:41.673117+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "dim_vehicle",
+      "n_live_tup": 120,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:41.673242+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "dim_zone",
+      "n_live_tup": 12,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:41.672945+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip",
+      "n_live_tup": 1000000,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:41.777403+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip_idx",
+      "n_live_tup": 1000000,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:41.880369+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip_part",
+      "n_live_tup": 0,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:41.967629+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip_part_2025_01",
+      "n_live_tup": 170844,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:42.037652+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip_part_2025_02",
+      "n_live_tup": 154490,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:42.106585+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip_part_2025_03",
+      "n_live_tup": 171742,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:42.176286+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip_part_2025_04",
+      "n_live_tup": 165767,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:42.245867+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip_part_2025_05",
+      "n_live_tup": 171511,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:42.316316+00",
+      "last_autoanalyze": null
+    },
+    {
+      "relname": "fact_trip_part_2025_06",
+      "n_live_tup": 165646,
+      "n_dead_tup": 0,
+      "last_analyze": "2026-12-15 16:17:42.386315+00",
+      "last_autoanalyze": null
+    }
+  ],
+  "pg_stats": [
+    {
+      "table": "fact_trip",
+      "column": "trip_date",
+      "n_distinct": 181.0,
+      "null_frac": 0.0,
+      "correlation": 1.0
+    },
+    {
+      "table": "fact_trip",
+      "column": "zone_id",
+      "n_distinct": 12.0,
+      "null_frac": 0.0,
+      "correlation": 0.0932396
+    },
+    {
+      "table": "fact_trip_idx",
+      "column": "trip_date",
+      "n_distinct": 181.0,
+      "null_frac": 0.0,
+      "correlation": 1.0
+    },
+    {
+      "table": "fact_trip_idx",
+      "column": "zone_id",
+      "n_distinct": 12.0,
+      "null_frac": 0.0,
+      "correlation": 0.0955176
+    }
+  ],
+  "partition_rows": [
+    {
+      "partition": "mart.fact_trip_part_2025_01",
+      "rows": 170844
+    },
+    {
+      "partition": "mart.fact_trip_part_2025_02",
+      "rows": 154490
+    },
+    {
+      "partition": "mart.fact_trip_part_2025_03",
+      "rows": 171742
+    },
+    {
+      "partition": "mart.fact_trip_part_2025_04",
+      "rows": 165767
+    },
+    {
+      "partition": "mart.fact_trip_part_2025_05",
+      "rows": 171511
+    },
+    {
+      "partition": "mart.fact_trip_part_2025_06",
+      "rows": 165646
+    }
+  ],
+  "indexes": [
+    {
+      "name": "dim_date_pkey",
+      "def": "CREATE UNIQUE INDEX dim_date_pkey ON mart.dim_date USING btree (date_key)"
+    },
+    {
+      "name": "dim_tariff_pkey",
+      "def": "CREATE UNIQUE INDEX dim_tariff_pkey ON mart.dim_tariff USING btree (tariff_id)"
+    },
+    {
+      "name": "dim_tariff_tariff_name_key",
+      "def": "CREATE UNIQUE INDEX dim_tariff_tariff_name_key ON mart.dim_tariff USING btree (tariff_name)"
+    },
+    {
+      "name": "dim_vehicle_pkey",
+      "def": "CREATE UNIQUE INDEX dim_vehicle_pkey ON mart.dim_vehicle USING btree (vehicle_id)"
+    },
+    {
+      "name": "dim_zone_pkey",
+      "def": "CREATE UNIQUE INDEX dim_zone_pkey ON mart.dim_zone USING btree (zone_id)"
+    },
+    {
+      "name": "dim_zone_zone_name_key",
+      "def": "CREATE UNIQUE INDEX dim_zone_zone_name_key ON mart.dim_zone USING btree (zone_name)"
+    },
+    {
+      "name": "fact_trip_idx_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_idx_pkey ON mart.fact_trip_idx USING btree (trip_id)"
+    },
+    {
+      "name": "fact_trip_idx_zone_date",
+      "def": "CREATE INDEX fact_trip_idx_zone_date ON mart.fact_trip_idx USING btree (zone_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_01_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_part_2025_01_pkey ON mart.fact_trip_part_2025_01 USING btree (trip_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_01_zone_id_trip_date_idx",
+      "def": "CREATE INDEX fact_trip_part_2025_01_zone_id_trip_date_idx ON mart.fact_trip_part_2025_01 USING btree (zone_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_02_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_part_2025_02_pkey ON mart.fact_trip_part_2025_02 USING btree (trip_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_02_zone_id_trip_date_idx",
+      "def": "CREATE INDEX fact_trip_part_2025_02_zone_id_trip_date_idx ON mart.fact_trip_part_2025_02 USING btree (zone_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_03_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_part_2025_03_pkey ON mart.fact_trip_part_2025_03 USING btree (trip_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_03_zone_id_trip_date_idx",
+      "def": "CREATE INDEX fact_trip_part_2025_03_zone_id_trip_date_idx ON mart.fact_trip_part_2025_03 USING btree (zone_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_04_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_part_2025_04_pkey ON mart.fact_trip_part_2025_04 USING btree (trip_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_04_zone_id_trip_date_idx",
+      "def": "CREATE INDEX fact_trip_part_2025_04_zone_id_trip_date_idx ON mart.fact_trip_part_2025_04 USING btree (zone_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_05_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_part_2025_05_pkey ON mart.fact_trip_part_2025_05 USING btree (trip_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_05_zone_id_trip_date_idx",
+      "def": "CREATE INDEX fact_trip_part_2025_05_zone_id_trip_date_idx ON mart.fact_trip_part_2025_05 USING btree (zone_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_06_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_part_2025_06_pkey ON mart.fact_trip_part_2025_06 USING btree (trip_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_2025_06_zone_id_trip_date_idx",
+      "def": "CREATE INDEX fact_trip_part_2025_06_zone_id_trip_date_idx ON mart.fact_trip_part_2025_06 USING btree (zone_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_part_pkey ON ONLY mart.fact_trip_part USING btree (trip_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_part_zone_date",
+      "def": "CREATE INDEX fact_trip_part_zone_date ON ONLY mart.fact_trip_part USING btree (zone_id, trip_date)"
+    },
+    {
+      "name": "fact_trip_pkey",
+      "def": "CREATE UNIQUE INDEX fact_trip_pkey ON mart.fact_trip USING btree (trip_id)"
+    }
+  ],
+  "independent_check": {
+    "narrow": {
+      "sql_rows": 4,
+      "python_rows": 4,
+      "equal": true
+    },
+    "wide": {
+      "sql_rows": 48,
+      "python_rows": 48,
+      "equal": true
+    }
+  },
+  "repeats": 5
+}

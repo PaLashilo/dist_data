@@ -1,0 +1,22 @@
+{
+  "timings_seconds": {
+    "ddl_baseline_s": 0.007849754999938341,
+    "copy_dimensions_s": 0.001491989999976795,
+    "copy_fact_baseline_s": 14.143839883000055,
+    "clone_indexed_s": 0.002676492999967195,
+    "load_indexed_s": 12.683541778999938,
+    "index_indexed_s": 0.3490005859999883,
+    "create_partitions_s": 0.008659571999942273,
+    "load_partitions_s": 12.451962924999975,
+    "index_partitions_s": 0.3456374190000133,
+    "analyze_s": 0.7140085600000248
+  },
+  "note": "Время загрузки и построения индекса измерено отдельно от времени запросов. Это длительность на стороне клиента вокруг одного SQL-шага, не медиана отчёта.",
+  "row_counts": {
+    "fact_trip": 1000000,
+    "fact_trip_idx": 1000000,
+    "fact_trip_part": 1000000
+  },
+  "trip_date_min": "2025-01-01",
+  "trip_date_max": "2025-06-30"
+}

@@ -1,0 +1,72 @@
+# Учебный кластер: один etcd (DCS) и три узла PostgreSQL под Patroni.
+# На стенде, где собиралась эта работа, демона Docker не было, поэтому
+# фактический прогон сделан скриптом scripts/patroni_demo.py на localhost.
+# Здесь та же схема ролей для машины, где Docker есть.
+#
+# Запуск из каталога homework_03:
+#   docker compose up -d --build
+#   docker compose exec patroni1 patronictl -c /tmp/patroni.yml list
+# Остановка с сохранением томов:
+#   docker compose stop
+# Удаление вместе с данными:
+#   docker compose down -v
+
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.16
+    environment:
+      ETCD_NAME: etcd0
+      ETCD_DATA_DIR: /etcd-data
+      ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd:2379
+      ETCD_LISTEN_PEER_URLS: http://0.0.0.0:2380
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd:2380
+      ETCD_INITIAL_CLUSTER: etcd0=http://etcd:2380
+      ETCD_INITIAL_CLUSTER_TOKEN: hw3
+      ETCD_INITIAL_CLUSTER_STATE: new
+    volumes:
+      - etcd-data:/etcd-data
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  patroni1:
+    build: ./patroni
+    environment:
+      PATRONI_NAME: patroni1
+    depends_on:
+      etcd:
+        condition: service_healthy
+    volumes:
+      - patroni1-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+      - "8008:8008"
+
+  patroni2:
+    build: ./patroni
+    environment:
+      PATRONI_NAME: patroni2
+    depends_on:
+      etcd:
+        condition: service_healthy
+    volumes:
+      - patroni2-data:/var/lib/postgresql/data
+
+  patroni3:
+    build: ./patroni
+    environment:
+      PATRONI_NAME: patroni3
+    depends_on:
+      etcd:
+        condition: service_healthy
+    volumes:
+      - patroni3-data:/var/lib/postgresql/data
+
+volumes:
+  etcd-data:
+  patroni1-data:
+  patroni2-data:
+  patroni3-data:

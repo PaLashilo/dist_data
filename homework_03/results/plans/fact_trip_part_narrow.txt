@@ -1,0 +1,33 @@
+Sort  (cost=2058.75..2058.79 rows=16 width=152) (actual time=3.102..3.104 rows=4 loops=1)
+  Sort Key: t.tariff_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=405
+  ->  HashAggregate  (cost=2058.07..2058.43 rows=16 width=152) (actual time=3.095..3.100 rows=4 loops=1)
+        Group Key: t.tariff_id, z.zone_name, tf.tariff_name
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=405
+        ->  Hash Join  (cost=71.28..1973.53 rows=4227 width=57) (actual time=0.132..2.019 rows=4252 loops=1)
+              Hash Cond: (t.tariff_id = tf.tariff_id)
+              Buffers: shared hit=405
+              ->  Nested Loop  (cost=70.19..1949.58 rows=4227 width=41) (actual time=0.125..1.411 rows=4252 loops=1)
+                    Buffers: shared hit=404
+                    ->  Seq Scan on dim_zone z  (cost=0.00..1.15 rows=1 width=22) (actual time=0.001..0.002 rows=1 loops=1)
+                          Filter: (zone_id = 3)
+                          Rows Removed by Filter: 11
+                          Buffers: shared hit=1
+                    ->  Bitmap Heap Scan on fact_trip_part_2025_01 t  (cost=70.19..1906.16 rows=4227 width=21) (actual time=0.122..1.010 rows=4252 loops=1)
+                          Recheck Cond: ((zone_id = 3) AND (trip_date >= '2025-01-06'::date) AND (trip_date < '2025-01-13'::date))
+                          Heap Blocks: exact=397
+                          Buffers: shared hit=403
+                          ->  Bitmap Index Scan on fact_trip_part_2025_01_zone_id_trip_date_idx  (cost=0.00..69.13 rows=4227 width=0) (actual time=0.084..0.084 rows=4252 loops=1)
+                                Index Cond: ((zone_id = 3) AND (trip_date >= '2025-01-06'::date) AND (trip_date < '2025-01-13'::date))
+                                Buffers: shared hit=6
+              ->  Hash  (cost=1.04..1.04 rows=4 width=18) (actual time=0.005..0.005 rows=4 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on dim_tariff tf  (cost=0.00..1.04 rows=4 width=18) (actual time=0.002..0.002 rows=4 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=9
+Planning Time: 0.195 ms
+Execution Time: 3.133 ms

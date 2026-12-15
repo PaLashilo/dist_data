@@ -1,0 +1,7 @@
+Реплика pg1 порт 5433
+Маркеров до попытки записи: 2
+sqlstate=25006
+ERROR:  cannot execute INSERT in a read-only transaction
+
+Маркеров после попытки: 2
+Строк с кодом hw3-rejected: 0
