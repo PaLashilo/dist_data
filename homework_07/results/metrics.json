@@ -1,0 +1,335 @@
+{
+  "definitions": {
+    "k": 10,
+    "relevance_threshold": 4.0,
+    "p_at_10": "|L_u ∩ Rel_u| / 10. Знаменатель всегда 10, даже если список короче.",
+    "r_at_10": "|L_u ∩ Rel_u| / |Rel_u| по пользователям с непустым Rel_u.",
+    "map_at_10": "AP@10(u) = (1 / min(|Rel_u|, 10)) * сумма (hits(i) / i) по позициям i, где фильм релевантен. MAP@10 — среднее AP@10 по пользователям с непустым Rel_u.",
+    "evaluation_users": "Все пользователи, у которых в оцениваемой части есть хотя бы одна строка. Пользователь без списка получает пустой список и P@10 = 0. Из R@10 и MAP@10 исключаются только пользователи без релевантных фильмов (rating >= 4.0) в этой части; их число пишется отдельно.",
+    "catalog": "Число различных movieId в обучающей части. Один и тот же знаменатель у ALS, популярности и ALS с резервной стратегией.",
+    "factor_size": "factor_bytes = (n_user_factors + n_item_factors) * rank * 8. Считаются только значения double в векторах факторов, без id и накладных расходов Parquet.",
+    "rmse": "sqrt(mean((rating - prediction)^2)) по строкам тестовой части, которые coldStartStrategy=drop не отбросил.",
+    "mae": "mean(|rating - prediction|) по тем же строкам, что и RMSE.",
+    "dropped_fraction": "(n_rows - n_predicted) / n_rows, где n_rows — все строки тестовой части.",
+    "top10_seconds": "Время получения списка первых 10 при уже обученной модели. В него не входит fit.",
+    "history_groups": {
+      "sufficient": "n_train >= 50",
+      "rare": "1 <= n_train < 50",
+      "cold_start": "n_train = 0, фактора пользователя нет"
+    },
+    "selected_config_id": "rank128_reg0.05_iter20",
+    "selected_on": "validation"
+  },
+  "selected_config": {
+    "locked_before_test": true,
+    "test_was_not_used": true,
+    "metric_version": "hw7-v1",
+    "config_id": "rank128_reg0.05_iter20",
+    "params": {
+      "rank": 128,
+      "regParam": 0.05,
+      "maxIter": 20,
+      "seed": 42,
+      "implicitPrefs": false,
+      "coldStartStrategy": "drop"
+    },
+    "validation": {
+      "p_at_10": 0.01429675,
+      "r_at_10": 0.02645645,
+      "map_at_10": 0.00968653,
+      "rmse": 0.78983504,
+      "mae": 0.60883399,
+      "dropped_fraction": 0.00103049,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "catalog_coverage": 0.39781304,
+      "fit_seconds": 868.92251177,
+      "transform_seconds": 48.63559855,
+      "recommend_seconds": 158.45351247,
+      "factor_bytes": 162980864,
+      "n_user_factors": 138493,
+      "n_item_factors": 20668
+    },
+    "runner_up_config_id": "rank64_reg0.05_iter20",
+    "band_ids": [
+      "rank128_reg0.05_iter20"
+    ],
+    "tie_epsilon": 0.001,
+    "stage2_pairs": [
+      {
+        "rank": 128,
+        "regParam": 0.05
+      },
+      {
+        "rank": 64,
+        "regParam": 0.05
+      }
+    ],
+    "rule": "Итоговая конфигурация выбирается только по проверочной части. Берётся максимум P@10. В полосу сравнения попадают запуски, у которых P@10 не ниже лучшего больше чем на 0.001. Внутри полосы решают покрытие списков, покрытие пользователей, затем меньшее суммарное время fit+transform+recommend, затем меньший размер факторов.",
+    "reason": "Лучший проверочный P@10 в журнале равен 0.014297. В полосу 0.001 попали rank128_reg0.05_iter20. Внутри полосы выбрана rank128_reg0.05_iter20: покрытие списков 1.000000, покрытие пользователей 1.000000, суммарное время 1076.0 с. Следующая по строгому P@10 — rank64_reg0.05_iter20 с P@10 0.008385.",
+    "model_path": "results/models/rank128_reg0.05_iter20",
+    "n_runs": 8,
+    "configs_sha256": {
+      "als.json": "a47d9c954a657cb13e5a37032fbc4d9528265d454409c4771034ef0ec6d31942",
+      "data.json": "589a0249c350d90a6fcdda4c5807d11e80555bd4a101b0bb9f10824520fa6f31",
+      "evaluation.json": "7385a14e60c01a8ef279de97ebd35aa0185a9df43e11e39e0a1d448736ead315",
+      "resources.json": "082d2107d850a6071d78edd020d9f9b6fea8469125c647067cac0e79133b2944"
+    }
+  },
+  "refit_seconds": null,
+  "regression_seconds": 54.047045434999745,
+  "test_rating": {
+    "n_rows": 3122979,
+    "n_predicted": 3113482,
+    "n_dropped": 9497,
+    "dropped_fraction": 0.003041006679839986,
+    "rmse": 0.8240576281881479,
+    "mae": 0.6350614874882634,
+    "n_non_finite_predictions": 0
+  },
+  "test_cold_items": {
+    "n_test_movies": 24447,
+    "n_test_movies_not_in_train": 5197,
+    "n_test_rows_whose_movie_is_not_in_train": 9497,
+    "fraction_test_rows_whose_movie_is_not_in_train": 0.003041006679839986
+  },
+  "methods": {
+    "als": {
+      "k": 10,
+      "n_eval_users": 138493,
+      "n_users_no_relevant": 4107,
+      "n_users_with_relevant": 134386,
+      "p_at_10": 0.013030983515412332,
+      "r_at_10": 0.020383766812814917,
+      "map_at_10": 0.0073353107633787554,
+      "n_users_with_list": 138493,
+      "n_users_with_full_list": 138493,
+      "n_short_lists": 0,
+      "n_empty_lists": 0,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "n_catalog": 20668,
+      "n_movies_recommended": 8222,
+      "catalog_coverage": 0.3978130443197213,
+      "metrics_applicable": true,
+      "top10_seconds": 145.08798433299944,
+      "groups": {
+        "sufficient": {
+          "k": 10,
+          "n_eval_users": 66646,
+          "n_users_no_relevant": 676,
+          "n_users_with_relevant": 65970,
+          "p_at_10": 0.015373765867418902,
+          "r_at_10": 0.012578544723672185,
+          "map_at_10": 0.005479195778519695,
+          "n_users_with_list": 66646,
+          "n_users_with_full_list": 66646,
+          "n_short_lists": 0,
+          "n_empty_lists": 0,
+          "user_coverage": 1.0,
+          "list_coverage": 1.0,
+          "n_catalog": 20668,
+          "n_movies_recommended": 6375,
+          "catalog_coverage": 0.3084478420747049,
+          "metrics_applicable": true,
+          "n_users": 66646
+        },
+        "rare": {
+          "k": 10,
+          "n_eval_users": 71847,
+          "n_users_no_relevant": 3431,
+          "n_users_with_relevant": 68416,
+          "p_at_10": 0.010857795036675158,
+          "r_at_10": 0.027909937609423112,
+          "map_at_10": 0.009125066164909863,
+          "n_users_with_list": 71847,
+          "n_users_with_full_list": 71847,
+          "n_short_lists": 0,
+          "n_empty_lists": 0,
+          "user_coverage": 1.0,
+          "list_coverage": 1.0,
+          "n_catalog": 20668,
+          "n_movies_recommended": 7654,
+          "catalog_coverage": 0.37033094639055547,
+          "metrics_applicable": true,
+          "n_users": 71847
+        },
+        "cold_start": {
+          "n_users": 0,
+          "metrics_applicable": false,
+          "reason": "Группа пуста, поэтому P@10, R@10 и MAP@10 для неё не определены."
+        }
+      }
+    },
+    "popularity": {
+      "k": 10,
+      "n_eval_users": 138493,
+      "n_users_no_relevant": 4107,
+      "n_users_with_relevant": 134386,
+      "p_at_10": 0.03894565068270599,
+      "r_at_10": 0.05424270264179349,
+      "map_at_10": 0.026860013886511117,
+      "n_users_with_list": 138493,
+      "n_users_with_full_list": 138493,
+      "n_short_lists": 0,
+      "n_empty_lists": 0,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "n_catalog": 20668,
+      "n_movies_recommended": 313,
+      "catalog_coverage": 0.015144184246177667,
+      "metrics_applicable": true,
+      "top10_seconds": 5.703678543000024,
+      "groups": {
+        "sufficient": {
+          "k": 10,
+          "n_eval_users": 66646,
+          "n_users_no_relevant": 676,
+          "n_users_with_relevant": 65970,
+          "p_at_10": 0.05142094049155238,
+          "r_at_10": 0.035095008361041756,
+          "map_at_10": 0.02559451537367455,
+          "n_users_with_list": 66646,
+          "n_users_with_full_list": 66646,
+          "n_short_lists": 0,
+          "n_empty_lists": 0,
+          "user_coverage": 1.0,
+          "list_coverage": 1.0,
+          "n_catalog": 20668,
+          "n_movies_recommended": 313,
+          "catalog_coverage": 0.015144184246177667,
+          "metrics_applicable": true,
+          "n_users": 66646
+        },
+        "rare": {
+          "k": 10,
+          "n_eval_users": 71847,
+          "n_users_no_relevant": 3431,
+          "n_users_with_relevant": 68416,
+          "p_at_10": 0.027373446351274235,
+          "r_at_10": 0.07270583102844562,
+          "map_at_10": 0.028080268459883262,
+          "n_users_with_list": 71847,
+          "n_users_with_full_list": 71847,
+          "n_short_lists": 0,
+          "n_empty_lists": 0,
+          "user_coverage": 1.0,
+          "list_coverage": 1.0,
+          "n_catalog": 20668,
+          "n_movies_recommended": 40,
+          "catalog_coverage": 0.0019353590090961873,
+          "metrics_applicable": true,
+          "n_users": 71847
+        },
+        "cold_start": {
+          "n_users": 0,
+          "metrics_applicable": false,
+          "reason": "Группа пуста, поэтому P@10, R@10 и MAP@10 для неё не определены."
+        }
+      }
+    },
+    "als_with_fallback": {
+      "k": 10,
+      "n_eval_users": 138493,
+      "n_users_no_relevant": 4107,
+      "n_users_with_relevant": 134386,
+      "p_at_10": 0.013030983515412332,
+      "r_at_10": 0.020383766812814917,
+      "map_at_10": 0.0073353107633787554,
+      "n_users_with_list": 138493,
+      "n_users_with_full_list": 138493,
+      "n_short_lists": 0,
+      "n_empty_lists": 0,
+      "user_coverage": 1.0,
+      "list_coverage": 1.0,
+      "n_catalog": 20668,
+      "n_movies_recommended": 8222,
+      "catalog_coverage": 0.3978130443197213,
+      "metrics_applicable": true,
+      "top10_seconds": 135.8973421239998,
+      "groups": {
+        "sufficient": {
+          "k": 10,
+          "n_eval_users": 66646,
+          "n_users_no_relevant": 676,
+          "n_users_with_relevant": 65970,
+          "p_at_10": 0.015373765867418902,
+          "r_at_10": 0.012578544723672185,
+          "map_at_10": 0.005479195778519695,
+          "n_users_with_list": 66646,
+          "n_users_with_full_list": 66646,
+          "n_short_lists": 0,
+          "n_empty_lists": 0,
+          "user_coverage": 1.0,
+          "list_coverage": 1.0,
+          "n_catalog": 20668,
+          "n_movies_recommended": 6375,
+          "catalog_coverage": 0.3084478420747049,
+          "metrics_applicable": true,
+          "n_users": 66646
+        },
+        "rare": {
+          "k": 10,
+          "n_eval_users": 71847,
+          "n_users_no_relevant": 3431,
+          "n_users_with_relevant": 68416,
+          "p_at_10": 0.010857795036675158,
+          "r_at_10": 0.027909937609423112,
+          "map_at_10": 0.009125066164909863,
+          "n_users_with_list": 71847,
+          "n_users_with_full_list": 71847,
+          "n_short_lists": 0,
+          "n_empty_lists": 0,
+          "user_coverage": 1.0,
+          "list_coverage": 1.0,
+          "n_catalog": 20668,
+          "n_movies_recommended": 7654,
+          "catalog_coverage": 0.37033094639055547,
+          "metrics_applicable": true,
+          "n_users": 71847
+        },
+        "cold_start": {
+          "n_users": 0,
+          "metrics_applicable": false,
+          "reason": "Группа пуста, поэтому P@10, R@10 и MAP@10 для неё не определены."
+        }
+      }
+    }
+  },
+  "popularity": {
+    "min_ratings": 50,
+    "n_eligible_movies": 8583,
+    "order": [
+      "rating_count desc",
+      "avg_rating desc",
+      "movieId asc"
+    ]
+  },
+  "resources": {
+    "spark_version": "3.5.7",
+    "python": "3.12.3",
+    "master": "local[4]",
+    "app_id": "local-1797356827923",
+    "cpu_count": 4,
+    "configured_master": "local[4]",
+    "configured_driver_memory": "8g",
+    "configured_data_partitions": 16,
+    "shuffle_partitions": 16,
+    "local_mode_single_jvm": true,
+    "jvm_max_memory_mb": 8192.0,
+    "executor_memory": [
+      {
+        "error": "'JavaObject' object is not iterable"
+      }
+    ],
+    "captured_at_unix": 1797357220.953122
+  },
+  "configs_sha256": {
+    "als.json": "a47d9c954a657cb13e5a37032fbc4d9528265d454409c4771034ef0ec6d31942",
+    "data.json": "589a0249c350d90a6fcdda4c5807d11e80555bd4a101b0bb9f10824520fa6f31",
+    "evaluation.json": "7385a14e60c01a8ef279de97ebd35aa0185a9df43e11e39e0a1d448736ead315",
+    "resources.json": "082d2107d850a6071d78edd020d9f9b6fea8469125c647067cac0e79133b2944"
+  },
+  "n_test_rows": 3122979,
+  "n_catalog": 20668
+}

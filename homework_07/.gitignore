@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/
+results/models/
+results/spark-events/
+*.pyc

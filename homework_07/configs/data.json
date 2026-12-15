@@ -1,0 +1,22 @@
+{
+  "source_url": "https://files.grouplens.org/datasets/movielens/ml-20m.zip",
+  "zip_sha256": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+  "expected_rating_rows": 20000263,
+  "expected_users": 138493,
+  "expected_movies_file_rows": 27278,
+  "ratings_file": "ratings.csv",
+  "movies_file": "movies.csv",
+  "readme_file": "README.txt",
+  "user_sample_percent": 100,
+  "user_sample_rule": "100 оставляет весь MovieLens 20M. Если процент меньше 100, пользователь остаётся, когда pmod(xxhash64(cast(userId as string)), 100) < user_sample_percent. Отбор фиксирован и выполняется до временного разбиения, целиком по пользователю, а не по отдельным рейтингам.",
+  "split": {
+    "train_percent": 70,
+    "valid_percent": 15,
+    "test_percent": 15,
+    "min_train_rows": 1,
+    "rounding": "integer_floor",
+    "remainder": "test",
+    "order": ["timestamp asc", "movieId asc", "row_id asc"],
+    "formula": "n_train = max(1, (n * 70) // 100), n_valid = (n * 15) // 100, n_test = n - n_train - n_valid. Целочисленное деление совпадает с floor и не зависит от двоичной записи 0.70."
+  }
+}

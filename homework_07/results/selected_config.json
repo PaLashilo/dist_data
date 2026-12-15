@@ -1,0 +1,56 @@
+{
+  "locked_before_test": true,
+  "test_was_not_used": true,
+  "metric_version": "hw7-v1",
+  "config_id": "rank128_reg0.05_iter20",
+  "params": {
+    "rank": 128,
+    "regParam": 0.05,
+    "maxIter": 20,
+    "seed": 42,
+    "implicitPrefs": false,
+    "coldStartStrategy": "drop"
+  },
+  "validation": {
+    "p_at_10": 0.01429675,
+    "r_at_10": 0.02645645,
+    "map_at_10": 0.00968653,
+    "rmse": 0.78983504,
+    "mae": 0.60883399,
+    "dropped_fraction": 0.00103049,
+    "user_coverage": 1.0,
+    "list_coverage": 1.0,
+    "catalog_coverage": 0.39781304,
+    "fit_seconds": 868.92251177,
+    "transform_seconds": 48.63559855,
+    "recommend_seconds": 158.45351247,
+    "factor_bytes": 162980864,
+    "n_user_factors": 138493,
+    "n_item_factors": 20668
+  },
+  "runner_up_config_id": "rank64_reg0.05_iter20",
+  "band_ids": [
+    "rank128_reg0.05_iter20"
+  ],
+  "tie_epsilon": 0.001,
+  "stage2_pairs": [
+    {
+      "rank": 128,
+      "regParam": 0.05
+    },
+    {
+      "rank": 64,
+      "regParam": 0.05
+    }
+  ],
+  "rule": "Итоговая конфигурация выбирается только по проверочной части. Берётся максимум P@10. В полосу сравнения попадают запуски, у которых P@10 не ниже лучшего больше чем на 0.001. Внутри полосы решают покрытие списков, покрытие пользователей, затем меньшее суммарное время fit+transform+recommend, затем меньший размер факторов.",
+  "reason": "Лучший проверочный P@10 в журнале равен 0.014297. В полосу 0.001 попали rank128_reg0.05_iter20. Внутри полосы выбрана rank128_reg0.05_iter20: покрытие списков 1.000000, покрытие пользователей 1.000000, суммарное время 1076.0 с. Следующая по строгому P@10 — rank64_reg0.05_iter20 с P@10 0.008385.",
+  "model_path": "results/models/rank128_reg0.05_iter20",
+  "n_runs": 8,
+  "configs_sha256": {
+    "als.json": "a47d9c954a657cb13e5a37032fbc4d9528265d454409c4771034ef0ec6d31942",
+    "data.json": "589a0249c350d90a6fcdda4c5807d11e80555bd4a101b0bb9f10824520fa6f31",
+    "evaluation.json": "7385a14e60c01a8ef279de97ebd35aa0185a9df43e11e39e0a1d448736ead315",
+    "resources.json": "082d2107d850a6071d78edd020d9f9b6fea8469125c647067cac0e79133b2944"
+  }
+}

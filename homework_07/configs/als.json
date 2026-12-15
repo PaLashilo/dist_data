@@ -1,0 +1,38 @@
+{
+  "implicitPrefs": false,
+  "coldStartStrategy": "drop",
+  "nonnegative": false,
+  "seed": 42,
+  "userCol": "userId",
+  "itemCol": "movieId",
+  "ratingCol": "rating",
+  "numUserBlocks": 8,
+  "numItemBlocks": 8,
+  "checkpointInterval": 2,
+  "intermediateStorageLevel": "MEMORY_AND_DISK",
+  "finalStorageLevel": "MEMORY_AND_DISK",
+  "stage1": {
+    "ranks": [32, 64, 128],
+    "regParams": [0.05, 0.1],
+    "maxIter": 10
+  },
+  "stage2": {
+    "maxIter": 20,
+    "n_best_rank_reg_pairs": 2,
+    "description": "После шести запусков с maxIter 10 два лучших сочетания rank и regParam повторяются с maxIter 20. Порядок сочетаний: P@10 по убыванию, затем покрытие списков, покрытие пользователей, суммарное время, размер факторов."
+  },
+  "selection": {
+    "primary": "validation_p_at_10",
+    "tie_epsilon": 0.001,
+    "tie_break": [
+      "list_coverage desc",
+      "user_coverage desc",
+      "total_seconds asc",
+      "factor_bytes asc",
+      "rank asc",
+      "regParam asc",
+      "maxIter asc"
+    ],
+    "description": "Итоговая конфигурация выбирается только по проверочной части. Берётся максимум P@10. В полосу сравнения попадают запуски, у которых P@10 не ниже лучшего больше чем на 0.001. Внутри полосы решают покрытие списков, покрытие пользователей, затем меньшее суммарное время fit+transform+recommend, затем меньший размер факторов."
+  }
+}
