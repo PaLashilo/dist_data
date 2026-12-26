@@ -1,0 +1,24 @@
+Sort  (cost=430.88..430.89 rows=2 width=116) (actual time=17.326..17.331 rows=2 loops=1)
+  Sort Key: h.segment_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=167
+  ->  HashAggregate  (cost=430.81..430.87 rows=2 width=116) (actual time=17.288..17.294 rows=2 loops=1)
+        Group Key: h.segment_id
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=164
+        ->  Hash Join  (cost=1.02..368.91 rows=4952 width=16) (actual time=13.056..16.238 rows=4952 loops=1)
+              Hash Cond: (h.run_id = p.run_id)
+              Buffers: shared hit=164
+              ->  Seq Scan on customer_segments_hist h  (cost=0.00..286.80 rows=9904 width=43) (actual time=0.007..13.334 rows=9904 loops=1)
+                    Filter: (as_of = '2026-10-01'::date)
+                    Buffers: shared hit=163
+              ->  Hash  (cost=1.01..1.01 rows=1 width=27) (actual time=0.024..0.025 rows=1 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on publication p  (cost=0.00..1.01 rows=1 width=27) (actual time=0.013..0.013 rows=1 loops=1)
+                          Filter: (as_of = '2026-10-01'::date)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=265
+Planning Time: 0.912 ms
+Execution Time: 17.471 ms

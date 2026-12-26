@@ -1,0 +1,27 @@
+             | execution_ |             |            |             |            
+dag_id       | date       | task_id     | state      | start_date  | end_date   
+=============+============+=============+============+=============+============
+exam_custome | 2026-12-26 | start_run   | success    | 2026-12-26T | 2026-12-26T
+r_segmentati | T14:04:14+ |             |            | 14:04:17.84 | 14:04:18.29
+on           | 00:00      |             |            | 2787+00:00  | 3445+00:00 
+exam_custome | 2026-12-26 | load_raw    | success    | 2026-12-26T | 2026-12-26T
+r_segmentati | T14:04:14+ |             |            | 14:04:24.13 | 14:04:35.32
+on           | 00:00      |             |            | 8896+00:00  | 4190+00:00 
+exam_custome | 2026-12-26 | build_ods   | failed     | 2026-12-26T | 2026-12-26T
+r_segmentati | T14:04:14+ |             |            | 14:04:39.72 | 14:04:41.01
+on           | 00:00      |             |            | 0582+00:00  | 8039+00:00 
+exam_custome | 2026-12-26 | build_dds   | upstream_f | 2026-12-26T | 2026-12-26T
+r_segmentati | T14:04:14+ |             | ailed      | 14:04:41.14 | 14:04:41.14
+on           | 00:00      |             |            | 3981+00:00  | 3981+00:00 
+exam_custome | 2026-12-26 | spark_rfm_k | upstream_f | 2026-12-26T | 2026-12-26T
+r_segmentati | T14:04:14+ | means       | ailed      | 14:04:42.61 | 14:04:42.61
+on           | 00:00      |             |            | 8236+00:00  | 8236+00:00 
+exam_custome | 2026-12-26 | dq_pre_publ | upstream_f | 2026-12-26T | 2026-12-26T
+r_segmentati | T14:04:14+ | ish         | ailed      | 14:04:43.69 | 14:04:43.69
+on           | 00:00      |             |            | 5999+00:00  | 5999+00:00 
+exam_custome | 2026-12-26 | publish_mar | upstream_f | 2026-12-26T | 2026-12-26T
+r_segmentati | T14:04:14+ | t           | ailed      | 14:04:44.75 | 14:04:44.75
+on           | 00:00      |             |            | 2962+00:00  | 2962+00:00 
+                                                                                
+/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.

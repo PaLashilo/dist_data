@@ -1,0 +1,38 @@
+{
+  "as_of": "2026-10-01",
+  "n_rfm": 4952,
+  "models": [
+    {
+      "k": 2,
+      "seed": 42,
+      "max_iter": 30,
+      "init_mode": "k-means||",
+      "distance": "euclidean",
+      "n_partitions": 1,
+      "sse": 6725.398200443798,
+      "silhouette": 0.6702923342260019,
+      "segment_sizes": {
+        "1": 3461,
+        "0": 1491
+      },
+      "is_selected": true
+    },
+    {
+      "k": 4,
+      "seed": 42,
+      "max_iter": 30,
+      "init_mode": "k-means||",
+      "distance": "euclidean",
+      "n_partitions": 1,
+      "sse": 2605.768763117144,
+      "silhouette": 0.602512504675048,
+      "segment_sizes": {
+        "0": 1594,
+        "2": 783,
+        "3": 883,
+        "1": 1692
+      },
+      "is_selected": false
+    }
+  ]
+}

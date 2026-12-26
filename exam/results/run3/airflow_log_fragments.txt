@@ -1,0 +1,91 @@
+===== start_run =====
+[2026-12-26T14:04:17.788+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T14:04:17.842+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.start_run run3_conflict [queued]>
+[2026-12-26T14:04:17.852+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.start_run run3_conflict [queued]>
+[2026-12-26T14:04:17.853+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T14:04:17.879+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): start_run> on 2026-12-26 14:04:14+00:00
+[2026-12-26T14:04:17.885+0000] {standard_task_runner.py:72} INFO - Started process 6869 to run task
+[2026-12-26T14:04:17.889+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'start_run', 'run3_conflict', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmpytrqymzq']
+[2026-12-26T14:04:17.891+0000] {standard_task_runner.py:105} INFO - Job 16: Subtask start_run
+[2026-12-26T14:04:17.992+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.start_run run3_conflict [running]> on host cursor
+[2026-12-26T14:04:18.192+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='start_run' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T14:04:14+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run3_conflict'
+[2026-12-26T14:04:18.193+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T14:04:18.256+0000] {python.py:240} INFO - Done. Returned value was: 2026-10-01_run3_conflict
+[2026-12-26T14:04:18.292+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T14:04:18.293+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=start_run, run_id=run3_conflict, execution_date=20261226T140414, start_date=20261226T140417, end_date=20261226T140418
+[2026-12-26T14:04:18.361+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T14:04:18.425+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T14:04:18.426+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== load_raw =====
+[2026-12-26T14:04:24.014+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T14:04:24.138+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.load_raw run3_conflict [queued]>
+[2026-12-26T14:04:24.222+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.load_raw run3_conflict [queued]>
+[2026-12-26T14:04:24.223+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T14:04:24.303+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): load_raw> on 2026-12-26 14:04:14+00:00
+[2026-12-26T14:04:24.345+0000] {standard_task_runner.py:72} INFO - Started process 6905 to run task
+[2026-12-26T14:04:24.356+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'load_raw', 'run3_conflict', '--job-id', '17', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmp7ju_3eyl']
+[2026-12-26T14:04:24.359+0000] {standard_task_runner.py:105} INFO - Job 17: Subtask load_raw
+[2026-12-26T14:04:24.745+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.load_raw run3_conflict [running]> on host cursor
+[2026-12-26T14:04:25.122+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='load_raw' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T14:04:14+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run3_conflict'
+[2026-12-26T14:04:25.123+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T14:04:35.272+0000] {python.py:240} INFO - Done. Returned value was: 42879
+[2026-12-26T14:04:35.323+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T14:04:35.324+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=load_raw, run_id=run3_conflict, execution_date=20261226T140414, start_date=20261226T140424, end_date=20261226T140435
+[2026-12-26T14:04:35.395+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T14:04:35.449+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T14:04:35.451+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== build_ods =====
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 282, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3184, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3208, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 425, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/dags/exam_customer_segmentation.py", line 60, in task_build_ods
+    return build_ods(run_id, as_of)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/dist_data/exam/src/pipeline.py", line 203, in build_ods
+    raise DataQualityError(
+src.dq.DataQualityError: конфликт order_id: одному номеру соответствуют разные данные; пример order_id=26774, варианты=[(2803, '2026-09-30', 1300, 'paid'), (2803, '2026-09-30', 1301, 'paid')]
+[2026-12-26T14:04:41.090+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-26T14:04:41.158+0000] {taskinstance.py:3924} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T14:04:41.183+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== build_dds =====
+лог build_dds не найден
+
+===== spark_rfm_kmeans =====
+лог spark_rfm_kmeans не найден
+
+===== dq_pre_publish =====
+лог dq_pre_publish не найден
+
+===== publish_mart =====
+лог publish_mart не найден

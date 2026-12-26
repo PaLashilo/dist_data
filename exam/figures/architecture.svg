@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="980" height="420" fill="#f7f4ee"/>
+  <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2a44">Архитектура: CSV → хранилище → PySpark → витрина</text>
+  <text x="24" y="58" font-size="12" fill="#4b5568">Один DAG Airflow exam_customer_segmentation. Публикация только после DQ; при ошибке указатель dm.publication не меняется.</text>
+
+  <rect x="24" y="90" width="140" height="70" rx="8" fill="#fff" stroke="#1f2a44"/>
+  <text x="94" y="120" text-anchor="middle" font-size="13" font-weight="700">orders.csv</text>
+  <text x="94" y="140" text-anchor="middle" font-size="11">42 878 строк</text>
+
+  <rect x="200" y="90" width="140" height="70" rx="8" fill="#e8f1ff" stroke="#1f2a44"/>
+  <text x="270" y="118" text-anchor="middle" font-size="13" font-weight="700">Raw</text>
+  <text x="270" y="138" text-anchor="middle" font-size="11">raw.orders</text>
+  <text x="270" y="154" text-anchor="middle" font-size="11">ключ batch+row</text>
+
+  <rect x="376" y="90" width="140" height="70" rx="8" fill="#e7f7ee" stroke="#1f2a44"/>
+  <text x="446" y="118" text-anchor="middle" font-size="13" font-weight="700">ODS</text>
+  <text x="446" y="138" text-anchor="middle" font-size="11">ods.orders</text>
+  <text x="446" y="154" text-anchor="middle" font-size="11">42 778, order_id</text>
+
+  <rect x="552" y="90" width="160" height="70" rx="8" fill="#fff4d6" stroke="#1f2a44"/>
+  <text x="632" y="118" text-anchor="middle" font-size="13" font-weight="700">DDS</text>
+  <text x="632" y="138" text-anchor="middle" font-size="11">dim_customers</text>
+  <text x="632" y="154" text-anchor="middle" font-size="11">fct_orders + FK</text>
+
+  <rect x="748" y="90" width="200" height="70" rx="8" fill="#fde8d8" stroke="#1f2a44"/>
+  <text x="848" y="118" text-anchor="middle" font-size="13" font-weight="700">PySpark input</text>
+  <text x="848" y="138" text-anchor="middle" font-size="11">dds.rfm_features</text>
+  <text x="848" y="154" text-anchor="middle" font-size="11">4 952 клиента</text>
+
+  <rect x="200" y="230" width="220" height="80" rx="8" fill="#f3e8ff" stroke="#1f2a44"/>
+  <text x="310" y="260" text-anchor="middle" font-size="13" font-weight="700">PySpark KMeans</text>
+  <text x="310" y="280" text-anchor="middle" font-size="11">z-score, k=2 и k=4</text>
+  <text x="310" y="296" text-anchor="middle" font-size="11">SSE, силуэт, выбор k</text>
+
+  <rect x="460" y="230" width="200" height="80" rx="8" fill="#ffe8e8" stroke="#1f2a44"/>
+  <text x="560" y="260" text-anchor="middle" font-size="13" font-weight="700">DQ до публикации</text>
+  <text x="560" y="280" text-anchor="middle" font-size="11">dm.dq_checks</text>
+  <text x="560" y="296" text-anchor="middle" font-size="11">счётчики нарушений</text>
+
+  <rect x="700" y="230" width="248" height="80" rx="8" fill="#e8fff4" stroke="#1f2a44"/>
+  <text x="824" y="258" text-anchor="middle" font-size="13" font-weight="700">DM / витрина</text>
+  <text x="824" y="278" text-anchor="middle" font-size="11">customer_segments, model_metrics</text>
+  <text x="824" y="294" text-anchor="middle" font-size="11">VIEW на последний успех</text>
+
+  <rect x="24" y="340" width="924" height="56" rx="8" fill="#fff" stroke="#1f2a44"/>
+  <text x="486" y="364" text-anchor="middle" font-size="12">Аналитик читает витрину SQL: профили сегментов, доля вернувшихся в октябре, выручка на клиента.</text>
+  <text x="486" y="382" text-anchor="middle" font-size="12">Повторный запуск пишет новую версию; конфликт order_id останавливает ODS и сохраняет прошлую публикацию.</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#1f2a44"/>
+    </marker>
+  </defs>
+  <line x1="164" y1="125" x2="198" y2="125" stroke="#1f2a44" marker-end="url(#arrow)"/>
+  <line x1="340" y1="125" x2="374" y2="125" stroke="#1f2a44" marker-end="url(#arrow)"/>
+  <line x1="516" y1="125" x2="550" y2="125" stroke="#1f2a44" marker-end="url(#arrow)"/>
+  <line x1="712" y1="125" x2="746" y2="125" stroke="#1f2a44" marker-end="url(#arrow)"/>
+  <line x1="848" y1="160" x2="848" y2="200" stroke="#1f2a44"/>
+  <line x1="848" y1="200" x2="310" y2="200" stroke="#1f2a44"/>
+  <line x1="310" y1="200" x2="310" y2="228" stroke="#1f2a44" marker-end="url(#arrow)"/>
+  <line x1="420" y1="270" x2="458" y2="270" stroke="#1f2a44" marker-end="url(#arrow)"/>
+  <line x1="660" y1="270" x2="698" y2="270" stroke="#1f2a44" marker-end="url(#arrow)"/>
+</svg>

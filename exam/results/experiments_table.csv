@@ -1,0 +1,3 @@
+experiment,k,sse,silhouette,is_selected,segment_sizes
+kmeans_seed42,2,6725.398200443798,0.6702923342260019,true,"0:1491;1:3461"
+kmeans_seed42,4,2605.768763117144,0.602512504675048,false,"0:1594;1:1692;2:783;3:883"

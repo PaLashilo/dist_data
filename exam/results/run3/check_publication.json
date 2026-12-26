@@ -1,0 +1,46 @@
+[
+  {
+    "row_kind": "model",
+    "as_of": "2026-10-01",
+    "run_id": "2026-10-01_run2_repeat",
+    "k": 2,
+    "segment_id": null,
+    "n_customers": null,
+    "sse": 6725.398200443798,
+    "silhouette": 0.6702923342260019,
+    "is_selected": true
+  },
+  {
+    "row_kind": "model",
+    "as_of": "2026-10-01",
+    "run_id": "2026-10-01_run2_repeat",
+    "k": 4,
+    "segment_id": null,
+    "n_customers": null,
+    "sse": 2605.768763117144,
+    "silhouette": 0.602512504675048,
+    "is_selected": false
+  },
+  {
+    "row_kind": "selected_segment",
+    "as_of": "2026-10-01",
+    "run_id": "2026-10-01_run2_repeat",
+    "k": 2,
+    "segment_id": 0,
+    "n_customers": 1491,
+    "sse": null,
+    "silhouette": null,
+    "is_selected": true
+  },
+  {
+    "row_kind": "selected_segment",
+    "as_of": "2026-10-01",
+    "run_id": "2026-10-01_run2_repeat",
+    "k": 2,
+    "segment_id": 1,
+    "n_customers": 3461,
+    "sse": null,
+    "silhouette": null,
+    "is_selected": true
+  }
+]

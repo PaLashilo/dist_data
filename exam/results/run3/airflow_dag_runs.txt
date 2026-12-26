@@ -1,0 +1,13 @@
+[[34m2026-12-26T14:05:14.589+0000[0m] {[34mplugins.py:[0m37} INFO[0m - setup plugin alembic.autogenerate.schemas[0m
+[[34m2026-12-26T14:05:14.591+0000[0m] {[34mplugins.py:[0m37} INFO[0m - setup plugin alembic.autogenerate.tables[0m
+[[34m2026-12-26T14:05:14.592+0000[0m] {[34mplugins.py:[0m37} INFO[0m - setup plugin alembic.autogenerate.types[0m
+[[34m2026-12-26T14:05:14.592+0000[0m] {[34mplugins.py:[0m37} INFO[0m - setup plugin alembic.autogenerate.constraints[0m
+[[34m2026-12-26T14:05:14.592+0000[0m] {[34mplugins.py:[0m37} INFO[0m - setup plugin alembic.autogenerate.defaults[0m
+[[34m2026-12-26T14:05:14.592+0000[0m] {[34mplugins.py:[0m37} INFO[0m - setup plugin alembic.autogenerate.comments[0m
+dag_id                      run_id         state    execution_date             start_date                        end_date
+exam_customer_segmentation  run3_conflict  failed   2026-12-26T14:04:14+00:00  2026-12-26T14:04:15.379125+00:00  2026-12-26T14:04:45.826854+00:00
+exam_customer_segmentation  run2_repeat    success  2026-12-26T13:59:56+00:00  2026-12-26T13:59:57.797188+00:00  2026-12-26T14:03:24.696876+00:00
+exam_customer_segmentation  run1_normal    success  2026-12-26T13:56:29+00:00  2026-12-26T13:56:29.413055+00:00  2026-12-26T13:59:16.345750+00:00
+/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/agent/repos/dist_data/exam/.venv/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.

@@ -1,0 +1,132 @@
+===== start_run =====
+[2026-12-26T13:56:32.563+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T13:56:32.597+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.start_run run1_normal [queued]>
+[2026-12-26T13:56:32.616+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.start_run run1_normal [queued]>
+[2026-12-26T13:56:32.616+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T13:56:32.634+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): start_run> on 2026-12-26 13:56:29+00:00
+[2026-12-26T13:56:32.654+0000] {standard_task_runner.py:72} INFO - Started process 5299 to run task
+[2026-12-26T13:56:32.659+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'start_run', 'run1_normal', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmpy0ffeoay']
+[2026-12-26T13:56:32.665+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask start_run
+[2026-12-26T13:56:32.771+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.start_run run1_normal [running]> on host cursor
+[2026-12-26T13:56:32.952+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='start_run' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T13:56:29+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run1_normal'
+[2026-12-26T13:56:32.953+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T13:56:33.074+0000] {python.py:240} INFO - Done. Returned value was: 2026-10-01_run1_normal
+[2026-12-26T13:56:33.155+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T13:56:33.155+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=start_run, run_id=run1_normal, execution_date=20261226T135629, start_date=20261226T135632, end_date=20261226T135633
+[2026-12-26T13:56:33.245+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T13:56:33.349+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T13:56:33.351+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== load_raw =====
+[2026-12-26T13:56:40.775+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T13:56:40.837+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.load_raw run1_normal [queued]>
+[2026-12-26T13:56:40.873+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.load_raw run1_normal [queued]>
+[2026-12-26T13:56:40.874+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T13:56:40.905+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): load_raw> on 2026-12-26 13:56:29+00:00
+[2026-12-26T13:56:40.910+0000] {standard_task_runner.py:72} INFO - Started process 5325 to run task
+[2026-12-26T13:56:40.913+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'load_raw', 'run1_normal', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmpkcjez60h']
+[2026-12-26T13:56:40.927+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask load_raw
+[2026-12-26T13:56:41.065+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.load_raw run1_normal [running]> on host cursor
+[2026-12-26T13:56:41.278+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='load_raw' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T13:56:29+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run1_normal'
+[2026-12-26T13:56:41.279+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T13:56:49.619+0000] {python.py:240} INFO - Done. Returned value was: 42878
+[2026-12-26T13:56:49.666+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T13:56:49.667+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=load_raw, run_id=run1_normal, execution_date=20261226T135629, start_date=20261226T135640, end_date=20261226T135649
+[2026-12-26T13:56:49.743+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T13:56:49.788+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T13:56:49.794+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== build_ods =====
+[2026-12-26T13:56:54.222+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T13:56:54.273+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.build_ods run1_normal [queued]>
+[2026-12-26T13:56:54.289+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.build_ods run1_normal [queued]>
+[2026-12-26T13:56:54.290+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T13:56:54.321+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): build_ods> on 2026-12-26 13:56:29+00:00
+[2026-12-26T13:56:54.346+0000] {standard_task_runner.py:72} INFO - Started process 5369 to run task
+[2026-12-26T13:56:54.359+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'build_ods', 'run1_normal', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmpv4bqptk5']
+[2026-12-26T13:56:54.369+0000] {standard_task_runner.py:105} INFO - Job 4: Subtask build_ods
+[2026-12-26T13:56:54.473+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.build_ods run1_normal [running]> on host cursor
+[2026-12-26T13:56:54.625+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='build_ods' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T13:56:29+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run1_normal'
+[2026-12-26T13:56:54.626+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T13:57:04.475+0000] {python.py:240} INFO - Done. Returned value was: 42778
+[2026-12-26T13:57:04.540+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T13:57:04.540+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=build_ods, run_id=run1_normal, execution_date=20261226T135629, start_date=20261226T135654, end_date=20261226T135704
+[2026-12-26T13:57:04.620+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T13:57:04.661+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T13:57:04.663+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== build_dds =====
+[2026-12-26T13:57:11.499+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T13:57:11.609+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.build_dds run1_normal [queued]>
+[2026-12-26T13:57:11.632+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.build_dds run1_normal [queued]>
+[2026-12-26T13:57:11.633+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T13:57:11.654+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): build_dds> on 2026-12-26 13:56:29+00:00
+[2026-12-26T13:57:11.659+0000] {standard_task_runner.py:72} INFO - Started process 5405 to run task
+[2026-12-26T13:57:11.663+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'build_dds', 'run1_normal', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmp9cmk81zy']
+[2026-12-26T13:57:11.666+0000] {standard_task_runner.py:105} INFO - Job 5: Subtask build_dds
+[2026-12-26T13:57:11.768+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.build_dds run1_normal [running]> on host cursor
+[2026-12-26T13:57:11.910+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='build_dds' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T13:56:29+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run1_normal'
+[2026-12-26T13:57:11.911+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T13:57:12.839+0000] {python.py:240} INFO - Done. Returned value was: 4952
+[2026-12-26T13:57:12.886+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T13:57:12.886+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=build_dds, run_id=run1_normal, execution_date=20261226T135629, start_date=20261226T135711, end_date=20261226T135712
+[2026-12-26T13:57:12.942+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T13:57:12.994+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T13:57:13.003+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== spark_rfm_kmeans =====
+[2026-12-26T13:57:17.103+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T13:57:17.167+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.spark_rfm_kmeans run1_normal [queued]>
+[2026-12-26T13:57:17.192+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.spark_rfm_kmeans run1_normal [queued]>
+[2026-12-26T13:57:17.192+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T13:57:17.216+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): spark_rfm_kmeans> on 2026-12-26 13:56:29+00:00
+[2026-12-26T13:57:17.222+0000] {standard_task_runner.py:72} INFO - Started process 5434 to run task
+[2026-12-26T13:57:17.226+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'spark_rfm_kmeans', 'run1_normal', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmpn4pbn2gm']
+[2026-12-26T13:57:17.229+0000] {standard_task_runner.py:105} INFO - Job 6: Subtask spark_rfm_kmeans
+[2026-12-26T13:57:17.320+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.spark_rfm_kmeans run1_normal [running]> on host cursor
+[2026-12-26T13:57:17.484+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='spark_rfm_kmeans' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T13:56:29+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run1_normal'
+[2026-12-26T13:57:17.485+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T13:59:04.546+0000] {python.py:240} INFO - Done. Returned value was: /agent/repos/dist_data/exam/runtime/2026-10-01_run1_normal/spark_out
+[2026-12-26T13:59:04.642+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T13:59:04.643+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=spark_rfm_kmeans, run_id=run1_normal, execution_date=20261226T135629, start_date=20261226T135717, end_date=20261226T135904
+[2026-12-26T13:59:04.703+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T13:59:04.770+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T13:59:04.773+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== dq_pre_publish =====
+[2026-12-26T13:59:09.067+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T13:59:09.102+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.dq_pre_publish run1_normal [queued]>
+[2026-12-26T13:59:09.115+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.dq_pre_publish run1_normal [queued]>
+[2026-12-26T13:59:09.116+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T13:59:09.138+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): dq_pre_publish> on 2026-12-26 13:56:29+00:00
+[2026-12-26T13:59:09.161+0000] {standard_task_runner.py:72} INFO - Started process 5918 to run task
+[2026-12-26T13:59:09.160+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'dq_pre_publish', 'run1_normal', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmpppd42uxv']
+[2026-12-26T13:59:09.169+0000] {standard_task_runner.py:105} INFO - Job 7: Subtask dq_pre_publish
+[2026-12-26T13:59:09.248+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.dq_pre_publish run1_normal [running]> on host cursor
+[2026-12-26T13:59:09.369+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='dq_pre_publish' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T13:56:29+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run1_normal'
+[2026-12-26T13:59:09.370+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T13:59:09.575+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-26T13:59:09.603+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T13:59:09.604+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=dq_pre_publish, run_id=run1_normal, execution_date=20261226T135629, start_date=20261226T135909, end_date=20261226T135909
+[2026-12-26T13:59:09.687+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T13:59:09.729+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T13:59:09.733+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+
+===== publish_mart =====
+[2026-12-26T13:59:14.027+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-26T13:59:14.102+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: exam_customer_segmentation.publish_mart run1_normal [queued]>
+[2026-12-26T13:59:14.142+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: exam_customer_segmentation.publish_mart run1_normal [queued]>
+[2026-12-26T13:59:14.142+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-26T13:59:14.182+0000] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): publish_mart> on 2026-12-26 13:56:29+00:00
+[2026-12-26T13:59:14.188+0000] {standard_task_runner.py:72} INFO - Started process 5948 to run task
+[2026-12-26T13:59:14.195+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'exam_customer_segmentation', 'publish_mart', 'run1_normal', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/exam_customer_segmentation.py', '--cfg-path', '/tmp/tmp_1slnhyh']
+[2026-12-26T13:59:14.198+0000] {standard_task_runner.py:105} INFO - Job 8: Subtask publish_mart
+[2026-12-26T13:59:14.366+0000] {task_command.py:467} INFO - Running <TaskInstance: exam_customer_segmentation.publish_mart run1_normal [running]> on host cursor
+[2026-12-26T13:59:14.566+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='exam_customer_segmentation' AIRFLOW_CTX_TASK_ID='publish_mart' AIRFLOW_CTX_EXECUTION_DATE='2026-12-26T13:56:29+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='run1_normal'
+[2026-12-26T13:59:14.567+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-26T13:59:14.878+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-26T13:59:14.913+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-26T13:59:14.917+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=exam_customer_segmentation, task_id=publish_mart, run_id=run1_normal, execution_date=20261226T135629, start_date=20261226T135914, end_date=20261226T135914
+[2026-12-26T13:59:15.012+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-26T13:59:15.058+0000] {taskinstance.py:3924} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-26T13:59:15.065+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

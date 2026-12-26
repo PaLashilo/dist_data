@@ -1,0 +1,3 @@
+customers_equal=True
+metrics_equal=True
+publication_run_id=2026-10-01_run2_repeat

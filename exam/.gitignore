@@ -1,0 +1,11 @@
+.venv/
+.airflow/
+runtime/
+__pycache__/
+.pytest_cache/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+data/orders_conflict.csv

@@ -1,0 +1,45 @@
+{
+  "as_of": "2026-10-01",
+  "history_window": [
+    "2026-07-03",
+    "2026-10-01"
+  ],
+  "october_window": [
+    "2026-10-01",
+    "2026-11-01"
+  ],
+  "ods_unique_orders": 42778,
+  "cohort_size": 4952,
+  "customers": [
+    {
+      "customer_id": 2803,
+      "r_days": 1,
+      "f_orders": 15,
+      "m_rub": 28408,
+      "oct_orders": 1,
+      "oct_revenue_rub": 2477,
+      "last_paid_date": "2026-09-30",
+      "in_cohort": true
+    },
+    {
+      "customer_id": 4118,
+      "r_days": 1,
+      "f_orders": 15,
+      "m_rub": 28537,
+      "oct_orders": 0,
+      "oct_revenue_rub": 0,
+      "last_paid_date": "2026-09-30",
+      "in_cohort": true
+    },
+    {
+      "customer_id": 4,
+      "r_days": 26,
+      "f_orders": 5,
+      "m_rub": 17844,
+      "oct_orders": 0,
+      "oct_revenue_rub": 0,
+      "last_paid_date": "2026-09-05",
+      "in_cohort": true
+    }
+  ]
+}
