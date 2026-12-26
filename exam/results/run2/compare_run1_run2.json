@@ -1,0 +1,49 @@
+{
+  "run_a": "2026-10-01_run1_normal",
+  "run_b": "2026-10-01_run2_repeat",
+  "n_customers_a": 4952,
+  "n_customers_b": 4952,
+  "duplicate_keys_a": 0,
+  "duplicate_keys_b": 0,
+  "same_customer_keys": true,
+  "value_mismatches": [],
+  "segment_permutation": {
+    "2": {
+      "1": 1,
+      "0": 0
+    },
+    "4": {
+      "0": 0,
+      "2": 2,
+      "3": 3,
+      "1": 1
+    }
+  },
+  "assignments_equal_up_to_permutation": true,
+  "float_tolerance": 1e-09,
+  "float_tolerance_reason": "SSE и силуэт считаются в float64; при seed=42, одном разделе и том же порядке строк расхождение должно быть нулевым или на уровне машинного эпсилон. Допуск 1e-9 оставляет запас на порядок сложения, но не скрывает другую модель.",
+  "metrics": [
+    {
+      "k": 2,
+      "sse_a": 6725.398200443798,
+      "sse_b": 6725.398200443798,
+      "sse_abs_diff": 0.0,
+      "silhouette_a": 0.6702923342260019,
+      "silhouette_b": 0.6702923342260019,
+      "silhouette_abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "k": 4,
+      "sse_a": 2605.768763117144,
+      "sse_b": 2605.768763117144,
+      "sse_abs_diff": 0.0,
+      "silhouette_a": 0.602512504675048,
+      "silhouette_b": 0.602512504675048,
+      "silhouette_abs_diff": 0.0,
+      "within_tolerance": true
+    }
+  ],
+  "metrics_ok": true,
+  "publications_equal": true
+}

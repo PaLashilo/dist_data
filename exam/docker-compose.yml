@@ -1,0 +1,25 @@
+# Опциональный PostgreSQL для машины с Docker.
+# На стенде экзамена Postgres ставится пакетом Ubuntu, этот файл не обязателен.
+# Запуск из каталога exam:
+#   docker compose up -d
+#   psql postgresql://exam:exam@127.0.0.1:5432/exam_dwh -f sql/01_schema.sql
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: exam
+      POSTGRES_PASSWORD: exam
+      POSTGRES_DB: exam_dwh
+    ports:
+      - "5432:5432"
+    volumes:
+      - exam-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exam -d exam_dwh"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  exam-pg:

@@ -1,0 +1,11 @@
+[
+  {
+    "run_id": "2026-10-01_run3_conflict",
+    "as_of": "2026-10-01",
+    "csv_path": "/agent/repos/dist_data/exam/data/orders_conflict.csv",
+    "started_at": "2026-12-26 14:04:18.254305+00:00",
+    "finished_at": "2026-12-26 14:04:40.981439+00:00",
+    "status": "failed",
+    "failure_reason": "конфликт order_id: одному номеру соответствуют разные данные; пример order_id=26774, варианты=[(2803, '2026-09-30', 1300, 'paid'), (2803, '2026-09-30', 1301, 'paid')]"
+  }
+]

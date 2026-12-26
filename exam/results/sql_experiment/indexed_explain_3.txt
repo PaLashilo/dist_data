@@ -1,0 +1,11 @@
+GroupAggregate  (cost=0.28..256.90 rows=2 width=116) (actual time=0.503..1.475 rows=2 loops=1)
+  Group Key: segment_id
+  Buffers: shared hit=27
+  ->  Index Only Scan using idx_segments_pub_slice on customer_segments_pub s  (cost=0.28..194.94 rows=4952 width=16) (actual time=0.052..0.836 rows=4952 loops=1)
+        Index Cond: (as_of = '2026-10-01'::date)
+        Heap Fetches: 0
+        Buffers: shared hit=27
+Planning:
+  Buffers: shared hit=137
+Planning Time: 0.898 ms
+Execution Time: 1.588 ms

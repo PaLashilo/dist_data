@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-10-01",
+  "history_window": ["2026-07-03", "2026-10-01"],
+  "october_window": ["2026-10-01", "2026-11-01"],
+  "raw_rows": 42878,
+  "ods_orders": 42778,
+  "cohort": 4952,
+  "models": [
+    {"k": 2, "sse": 6725.398200443798, "silhouette": 0.6702923342260019, "is_selected": true, "segment_sizes": {"0": 1491, "1": 3461}},
+    {"k": 4, "sse": 2605.768763117144, "silhouette": 0.602512504675048, "is_selected": false, "segment_sizes": {"0": 1594, "1": 1692, "2": 783, "3": 883}}
+  ],
+  "selected_k": 2,
+  "scaler": {
+    "r_days": {"mean": 22.135096930533116, "stddev": 21.46426631331031},
+    "f_orders": {"mean": 6.487883683360258, "stddev": 4.654043813460817},
+    "m_rub": {"mean": 11764.60965266559, "stddev": 10225.16404529892}
+  },
+  "profiles": [
+    {"segment_id": 0, "name": "Активные лояльные", "n_customers": 1491, "share_customers": 0.3011, "avg_r_days": 5.36, "avg_f_orders": 12.25, "avg_m_rub": 24963.03, "avg_check_rub": 2037.88},
+    {"segment_id": 1, "name": "Редкие остывающие", "n_customers": 3461, "share_customers": 0.6989, "avg_r_days": 29.36, "avg_f_orders": 4.01, "avg_m_rub": 6078.73, "avg_check_rub": 1517.49}
+  ],
+  "october": [
+    {"segment_id": 0, "n_customers": 1491, "n_returned": 1016, "return_share": 0.6814, "oct_revenue_rub": 4645792, "oct_revenue_per_customer": 3115.89},
+    {"segment_id": 1, "n_customers": 3461, "n_returned": 1218, "return_share": 0.3519, "oct_revenue_rub": 4573096, "oct_revenue_per_customer": 1321.32}
+  ],
+  "sql_experiment": {
+    "baseline_median_ms": 15.592,
+    "indexed_median_ms": 1.588,
+    "baseline_shared_hit": 167,
+    "indexed_shared_hit": 27,
+    "answers_equal": true
+  }
+}

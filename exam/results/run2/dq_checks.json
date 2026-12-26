@@ -1,0 +1,77 @@
+[
+  {
+    "check_name": "both_models_present",
+    "violation_count": 0,
+    "details": "n_models=2"
+  },
+  {
+    "check_name": "cohort_match",
+    "violation_count": 0,
+    "details": "mart=4952, extra=0, missing=0"
+  },
+  {
+    "check_name": "cohort_size_dds",
+    "violation_count": 0,
+    "details": "cohort=4952"
+  },
+  {
+    "check_name": "dds_fk_integrity",
+    "violation_count": 0,
+    "details": null
+  },
+  {
+    "check_name": "exactly_one_selected_model",
+    "violation_count": 0,
+    "details": "n_selected=1"
+  },
+  {
+    "check_name": "mart_key_uniqueness",
+    "violation_count": 0,
+    "details": null
+  },
+  {
+    "check_name": "mart_value_ranges",
+    "violation_count": 0,
+    "details": null
+  },
+  {
+    "check_name": "ods_key_uniqueness",
+    "violation_count": 0,
+    "details": null
+  },
+  {
+    "check_name": "ods_row_count",
+    "violation_count": 0,
+    "details": "ods_rows=42778"
+  },
+  {
+    "check_name": "order_id_conflicts",
+    "violation_count": 0,
+    "details": "{}"
+  },
+  {
+    "check_name": "ranges_and_statuses",
+    "violation_count": 0,
+    "details": null
+  },
+  {
+    "check_name": "raw_row_count",
+    "violation_count": 0,
+    "details": "raw_rows=42878"
+  },
+  {
+    "check_name": "required_fields",
+    "violation_count": 0,
+    "details": null
+  },
+  {
+    "check_name": "selected_model_nonempty_segments",
+    "violation_count": 0,
+    "details": "k=2, nonempty=2"
+  },
+  {
+    "check_name": "sum_m_equals_paid_revenue",
+    "violation_count": 0,
+    "details": "sum_m=58258347, paid_revenue=58258347"
+  }
+]
